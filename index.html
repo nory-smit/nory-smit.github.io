@@ -5,110 +5,68 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="google" content="notranslate">
   <title>Nory Smit — Вкус инву</title>
-  <link rel="preconnect" href="https://googleapis.com">
   <link href="https://googleapis.com" rel="stylesheet">
   <style>
-    :root {
-      --bg-sand: #efe6d8;
-      --purple-deep: #4a1570;
-      --fuchsia: #f21378;
-      --gray-line: #9ca3af;
-      --card-bg: #faf6ef;
-      --text-main: #23172b;
-      --text-muted: #6b5e73;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { background: var(--bg-sand); color: var(--text-main); font-family: 'Inter', sans-serif; line-height: 1.5; }
-    .header-wrap { position: relative; filter: drop-shadow(0 4px 10px rgba(35, 23, 43, 0.12)); }
-    .header-gray { background: var(--gray-line); clip-path: polygon(0 0, 100% 0, 100% 56%, 56% 100%, 0 100%); padding-bottom: 18px; }
-    .header-pink { background: var(--fuchsia); clip-path: polygon(0 0, 100% 0, 100% 55%, 56% 100%, 0 100%); padding-bottom: 18px; }
-    .header-main {
-      background: var(--purple-deep); color: #fff; padding: 28px 5% 44px;
-      clip-path: polygon(0 0, 100% 0, 100% 54%, 56% 100%, 0 100%);
-      display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 16px;
-    }
-    .brand-title { font-family: 'Cormorant Garamond', serif; font-size: 3.1rem; font-weight: 700; line-height: 1; letter-spacing: 0.5px; }
-    .brand-sub { font-family: 'Cormorant Garamond', serif; font-size: 1.35rem; font-style: italic; color: #e9d5ff; margin-top: 4px; }
-    .code-btn {
-      background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.35); color: #fff;
-      padding: 10px 18px; border-radius: 99px; cursor: pointer; font-weight: 500; font-size: 0.9rem; transition: 0.2s;
-    }
-    .code-btn:hover { background: var(--fuchsia); border-color: var(--fuchsia); }
-    .lang-tabs { display: flex; justify-content: flex-end; gap: 6px; padding: 0 5%; margin-top: -14px; position: relative; z-index: 10; }
-    .lang-tab {
-      background: #dfd3c0; border: 1px solid #cbbba2; border-bottom: none; padding: 7px 16px;
-      border-radius: 10px 10px 0 0; cursor: pointer; font-weight: 600; font-size: 0.85rem; color: var(--text-muted); transition: 0.2s;
-    }
-    .lang-tab.active { background: var(--card-bg); color: var(--purple-deep); padding-top: 10px; box-shadow: 0 -2px 6px rgba(0,0,0,0.05); }
-    .container {
-      max-width: 1200px; margin: 0 auto 50px; background: var(--card-bg); border-radius: 16px 0 16px 16px;
-      box-shadow: 0 8px 24px rgba(35, 23, 43, 0.06); display: grid; grid-template-columns: 260px 1fr; min-height: 600px; overflow: hidden;
-    }
-    .sidebar { background: #f3ece0; border-right: 1px solid #e2d6c3; padding: 24px 16px; display: flex; flex-direction: column; justify-content: space-between; }
-    .nav-list { list-style: none; display: flex; flex-direction: column; gap: 6px; }
-    .nav-item {
-      padding: 11px 14px; border-radius: 10px; cursor: pointer; font-weight: 500; display: flex;
-      justify-content: space-between; align-items: center; transition: 0.2s; color: var(--text-main);
-    }
-    .nav-item:hover { background: #e6dac6; }
-    .nav-item.active { background: var(--purple-deep); color: #fff; }
-    .socials { margin-top: 24px; padding-top: 16px; border-top: 1px solid #dfd2be; display: flex; gap: 8px; flex-wrap: wrap; }
-    .socials a { text-decoration: none; font-size: 0.85rem; color: var(--purple-deep); background: #e8decb; padding: 6px 12px; border-radius: 8px; font-weight: 600; }
-    .main-area { padding: 32px; }
-    .section-header { margin-bottom: 24px; border-bottom: 1px solid #e6dac6; padding-bottom: 14px; }
-    .section-header h2 { font-family: 'Cormorant Garamond', serif; font-size: 2.2rem; color: var(--purple-deep); }
-    .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 20px; }
-    .card {
-      background: #fff; border: 1px solid #e6dac6; border-radius: 12px; padding: 20px;
-      display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
-    }
-    .card-tag { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.5px; color: var(--fuchsia); font-weight: 700; }
-    .card h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.45rem; line-height: 1.2; }
-    .card p { font-size: 0.92rem; color: var(--text-muted); }
-    .price-box { font-weight: 700; font-size: 1.05rem; color: var(--purple-deep); }
-    .old-price { text-decoration: line-through; color: var(--text-muted); font-size: 0.85rem; margin-right: 6px; font-weight: 400; }
-    .btn {
-      background: var(--purple-deep); color: #fff; border: none; padding: 9px 15px; border-radius: 8px;
-      cursor: pointer; font-weight: 500; font-size: 0.88rem; text-decoration: none; display: inline-block; text-align: center;
-    }
-    .btn-pink { background: var(--fuchsia); }
-    .btn-sm { padding: 5px 10px; font-size: 0.8rem; }
-    .btn-danger { background: #dc2626; }
-    .admin-panel {
-      background: #f5effa; border: 2px dashed var(--purple-deep); border-radius: 12px; padding: 20px; margin-bottom: 28px; display: none;
-    }
-    .admin-panel.visible { display: block; }
-    .admin-tabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
-    .admin-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-bottom: 12px; }
-    input, select, textarea { width: 100%; padding: 9px 12px; border: 1px solid #cbbba2; border-radius: 8px; font-family: inherit; font-size: 0.9rem; }
-    .modal-bg {
-      position: fixed; inset: 0; background: rgba(25, 14, 34, 0.65); display: none; align-items: center; justify-content: center; z-index: 100; padding: 16px;
-    }
-    .modal-bg.open { display: flex; }
-    .modal { background: var(--card-bg); max-width: 420px; width: 100%; border-radius: 16px; padding: 28px; position: relative; box-shadow: 0 20px 40px rgba(0,0,0,0.25); }
-    .modal-close { position: absolute; top: 14px; right: 16px; background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--text-muted); }
-    @media (max-width: 768px) { .container { grid-template-columns: 1fr; } .header-main { clip-path: none; } .header-pink, .header-gray { clip-path: none; padding-bottom: 6px; } }
+    :root { --bg:#efe6d8; --purple:#4a1570; --pink:#f21378; --gray:#9ca3af; --card:#faf6ef; --text:#23172b; --muted:#6b5e73; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { background:var(--bg); color:var(--text); font-family:'Inter',sans-serif; line-height:1.5; }
+    .header-wrap { position:relative; filter:drop-shadow(0 4px 10px rgba(35,23,43,.12)); }
+    .header-gray { background:var(--gray); clip-path:polygon(0 0,100% 0,100% 56%,56% 100%,0 100%); padding-bottom:18px; }
+    .header-pink { background:var(--pink); clip-path:polygon(0 0,100% 0,100% 55%,56% 100%,0 100%); padding-bottom:18px; }
+    .header-main { background:var(--purple); color:#fff; padding:28px 5% 44px; clip-path:polygon(0 0,100% 0,100% 54%,56% 100%,0 100%); display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:16px; }
+    .brand-title { font-family:'Cormorant Garamond',serif; font-size:3.1rem; font-weight:700; line-height:1; }
+    .brand-sub { font-family:'Cormorant Garamond',serif; font-size:1.35rem; font-style:italic; color:#e9d5ff; margin-top:4px; }
+    .code-btn { background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.35); color:#fff; padding:10px 18px; border-radius:99px; cursor:pointer; font-weight:500; font-size:.9rem; }
+    .code-btn:hover { background:var(--pink); border-color:var(--pink); }
+    .lang-tabs { display:flex; justify-content:flex-end; gap:6px; padding:0 5%; margin-top:-14px; position:relative; z-index:10; }
+    .lang-tab { background:#dfd3c0; border:1px solid #cbbba2; border-bottom:none; padding:7px 16px; border-radius:10px 10px 0 0; cursor:pointer; font-weight:600; font-size:.85rem; color:var(--muted); }
+    .lang-tab.active { background:var(--card); color:var(--purple); padding-top:10px; }
+    .container { max-width:1200px; margin:0 auto 50px; background:var(--card); border-radius:16px 0 16px 16px; box-shadow:0 8px 24px rgba(35,23,43,.06); display:grid; grid-template-columns:260px 1fr; min-height:560px; overflow:hidden; }
+    .sidebar { background:#f3ece0; border-right:1px solid #e2d6c3; padding:24px 16px; display:flex; flex-direction:column; justify-content:space-between; }
+    .nav-list { list-style:none; display:flex; flex-direction:column; gap:6px; }
+    .nav-item { padding:11px 14px; border-radius:10px; cursor:pointer; font-weight:500; display:flex; justify-content:space-between; align-items:center; }
+    .nav-item:hover { background:#e6dac6; }
+    .nav-item.active { background:var(--purple); color:#fff; }
+    .socials { margin-top:24px; padding-top:16px; border-top:1px solid #dfd2be; display:flex; gap:8px; flex-wrap:wrap; }
+    .socials a { text-decoration:none; font-size:.85rem; color:var(--purple); background:#e8decb; padding:6px 12px; border-radius:8px; font-weight:600; }
+    .main-area { padding:32px; }
+    .section-header { margin-bottom:24px; border-bottom:1px solid #e6dac6; padding-bottom:14px; }
+    .section-header h2 { font-family:'Cormorant Garamond',serif; font-size:2.2rem; color:var(--purple); }
+    .cards-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:20px; }
+    .card { background:#fff; border:1px solid #e6dac6; border-radius:12px; padding:20px; display:flex; flex-direction:column; justify-content:space-between; gap:12px; }
+    .card-tag { font-size:.75rem; text-transform:uppercase; color:var(--pink); font-weight:700; }
+    .card h3 { font-family:'Cormorant Garamond',serif; font-size:1.45rem; line-height:1.2; }
+    .card p { font-size:.92rem; color:var(--muted); }
+    .price-box { font-weight:700; font-size:1.05rem; color:var(--purple); }
+    .old-price { text-decoration:line-through; color:var(--muted); font-size:.85rem; margin-right:6px; font-weight:400; }
+    .btn { background:var(--purple); color:#fff; border:none; padding:9px 15px; border-radius:8px; cursor:pointer; font-weight:500; font-size:.88rem; text-decoration:none; display:inline-block; text-align:center; }
+    .btn-pink { background:var(--pink); }
+    .btn-sm { padding:5px 10px; font-size:.8rem; }
+    .btn-danger { background:#dc2626; }
+    .admin-panel { background:#f5effa; border:2px dashed var(--purple); border-radius:12px; padding:20px; margin-bottom:28px; display:none; }
+    .admin-panel.visible { display:block; }
+    .admin-tabs { display:flex; gap:8px; margin-bottom:16px; flex-wrap:wrap; }
+    .admin-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:10px; margin-bottom:12px; }
+    input, select, textarea { width:100%; padding:9px 12px; border:1px solid #cbbba2; border-radius:8px; font-family:inherit; font-size:.9rem; }
+    .modal-bg { position:fixed; inset:0; background:rgba(25,14,34,.65); display:none; align-items:center; justify-content:center; z-index:100; padding:16px; }
+    .modal-bg.open { display:flex; }
+    .modal { background:var(--card); max-width:420px; width:100%; border-radius:16px; padding:28px; position:relative; }
+    .modal-close { position:absolute; top:14px; right:16px; background:none; border:none; font-size:1.5rem; cursor:pointer; color:var(--muted); }
+    @media(max-width:768px){ .container{grid-template-columns:1fr;} .header-main,.header-pink,.header-gray{clip-path:none;padding-bottom:12px;} }
   </style>
 </head>
 <body class="notranslate" translate="no">
-  <div class="header-wrap">
-    <div class="header-gray">
-      <div class="header-pink">
-        <header class="header-main">
-          <div>
-            <div class="brand-title">Nory Smit</div>
-            <div class="brand-sub" id="ui-subtitle">Вкус инву</div>
-          </div>
-          <div style="display:flex; gap:10px; align-items:center;">
-            <span id="status-badge" style="font-size:0.82rem; background:rgba(255,255,255,0.15); padding:5px 12px; border-radius:99px;"></span>
-            <button class="code-btn" onclick="openModal('code-modal')" id="ui-code-btn">🔑 Ввести код</button>
-          </div>
-        </header>
+  <div class="header-wrap"><div class="header-gray"><div class="header-pink">
+    <header class="header-main">
+      <div><div class="brand-title">Nory Smit</div><div class="brand-sub">Вкус инву</div></div>
+      <div style="display:flex;gap:10px;align-items:center;">
+        <span id="status-badge" style="font-size:.82rem;background:rgba(255,255,255,.15);padding:5px 12px;border-radius:99px;"></span>
+        <button class="code-btn" onclick="openModal('code-modal')">🔑 Ввести код</button>
       </div>
-    </div>
-  </div>
+    </header>
+  </div></div></div>
 
-  <div class="lang-tabs" id="lang-tabs">
+  <div class="lang-tabs">
     <button class="lang-tab active" data-lang="ru" onclick="setLang('ru')">RU • Русский</button>
     <button class="lang-tab" data-lang="en" onclick="setLang('en')">EN • English</button>
     <button class="lang-tab" data-lang="ko" onclick="setLang('ko')">KO • 한국어</button>
@@ -127,16 +85,15 @@
 
     <main class="main-area">
       <div class="admin-panel" id="admin-panel">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
-          <h3 style="color:var(--purple-deep);">⚙️ Панель автора (Nory Smit)</h3>
-          <button class="btn btn-sm btn-danger" onclick="logoutAdmin()">Выйти из админки</button>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+          <h3 style="color:var(--purple);">⚙️ Панель автора (Nory Smit)</h3>
+          <button class="btn btn-sm btn-danger" onclick="logoutAdmin()">Выйти</button>
         </div>
         <div class="admin-tabs">
           <button class="btn btn-sm" onclick="switchAdminTab('content')">+ Контент</button>
           <button class="btn btn-sm" onclick="switchAdminTab('sections')">📂 Разделы меню</button>
           <button class="btn btn-sm btn-pink" onclick="switchAdminTab('promos')">🎁 Подарки и скидки</button>
         </div>
-
         <div id="admin-tab-content">
           <div class="admin-grid">
             <select id="item-section"></select>
@@ -147,7 +104,7 @@
             </select>
             <input type="text" id="item-title" placeholder="Заголовок">
             <input type="number" id="item-price" placeholder="Цена в ₽ (для книг)">
-            <input type="url" id="item-link" placeholder="Ссылка на оплату / чтение / файл">
+            <input type="url" id="item-link" placeholder="Ссылка на оплату / файл">
           </div>
           <textarea id="item-desc" rows="2" placeholder="Описание или текст истории..." style="margin-bottom:10px;"></textarea>
           <input type="hidden" id="edit-item-id">
@@ -156,15 +113,15 @@
 
         <div id="admin-tab-sections" style="display:none;">
           <div class="admin-grid">
-            <input type="text" id="sec-icon" placeholder="Эмодзи (напр. 🌍)" value="✨">
+            <input type="text" id="sec-icon" placeholder="Эмодзи" value="✨">
             <input type="text" id="sec-name" placeholder="Название раздела (текущий язык)">
             <select id="sec-locked">
               <option value="false">🔓 Открыт для всех</option>
-              <option value="true">🔒 Только по подписке (30 дней)</option>
+              <option value="true">🔒 Только по подписке (30 дн.)</option>
             </select>
           </div>
-          <button class="btn" onclick="addSection()">+ Добавить раздел в меню</button>
-          <div id="admin-sections-list" style="margin-top:14px; display:flex; flex-direction:column; gap:6px;"></div>
+          <button class="btn" onclick="addSection()">+ Добавить раздел</button>
+          <div id="admin-sections-list" style="margin-top:14px;display:flex;flex-direction:column;gap:6px;"></div>
         </div>
 
         <div id="admin-tab-promos" style="display:none;">
@@ -174,18 +131,15 @@
               <option value="discount">Скидка на книги (%)</option>
               <option value="sub">Подписка на 30 дней</option>
             </select>
-            <input type="number" id="promo-val" placeholder="Скидка % (напр. 50) или дни (30)">
+            <input type="number" id="promo-val" placeholder="Скидка % или дни (30)">
             <input type="text" id="promo-note" placeholder="Для кого / акция">
           </div>
           <button class="btn btn-pink" onclick="addPromo()">+ Создать код / акцию</button>
-          <div id="admin-promos-list" style="margin-top:14px; font-size:0.88rem;"></div>
+          <div id="admin-promos-list" style="margin-top:14px;font-size:.88rem;"></div>
         </div>
       </div>
 
-      <div class="section-header">
-        <h2 id="current-section-title"></h2>
-        <p id="current-section-desc" style="color:var(--text-muted); margin-top:4px;"></p>
-      </div>
+      <div class="section-header"><h2 id="current-section-title"></h2></div>
       <div class="cards-grid" id="cards-grid"></div>
     </main>
   </div>
@@ -193,212 +147,140 @@
   <div class="modal-bg" id="code-modal">
     <div class="modal">
       <button class="modal-close" onclick="closeModal('code-modal')">×</button>
-      <h3 style="font-family:'Cormorant Garamond',serif; font-size:1.7rem; color:var(--purple-deep); margin-bottom:8px;">🔑 Доступ и промокоды</h3>
-      <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:14px;">Введите код подписки (<b>CLUB30</b>), промокод на скидку (<b>FRIEND50</b>) или код автора.</p>
+      <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.7rem;color:var(--purple);margin-bottom:8px;">🔑 Доступ и промокоды</h3>
+      <p style="font-size:.9rem;color:var(--muted);margin-bottom:14px;">Введите код подписки (<b>CLUB30</b>), скидки (<b>FRIEND50</b>) или код автора.</p>
       <input type="text" id="code-input" placeholder="Введите код..." style="margin-bottom:12px;">
       <button class="btn" style="width:100%;" onclick="activateCode()">Активировать</button>
-      <div style="margin-top:16px; padding-top:12px; border-top:1px solid #e2d6c3; font-size:0.85rem; color:var(--text-muted);">
-        Нет кода подписки? <a href="https://payform.ru" target="_blank" style="color:var(--fuchsia); font-weight:600;">Оформить доступ на 30 дней →</a>
+      <div style="margin-top:16px;padding-top:12px;border-top:1px solid #e2d6c3;font-size:.85rem;color:var(--muted);">
+        Нет кода подписки? <a href="https://payform.ru" target="_blank" style="color:var(--pink);font-weight:600;">Оформить на 30 дней →</a>
       </div>
     </div>
   </div>
   <script>
     const MASTER_CODE = 'ADMIN777';
     let state = JSON.parse(localStorage.getItem('nory_site_v2')) || {
-      lang: 'ru',
-      activeSection: 'news',
-      isAdmin: false,
-      subUntil: 0,
-      discount: 0,
-      promos: [
-        { code: 'CLUB30', type: 'sub', val: 30, note: 'Подписка на закрытые разделы (30 дней)' },
-        { code: 'FRIEND50', type: 'discount', val: 50, note: 'Скидка 50% для своих' }
+      lang:'ru', activeSection:'news', isAdmin:false, subUntil:0, discount:0,
+      promos:[
+        {code:'CLUB30',type:'sub',val:30,note:'Подписка на 30 дней'},
+        {code:'FRIEND50',type:'discount',val:50,note:'Скидка 50% для своих'}
       ],
-      sections: [
-        { id: 'news', icon: '✨', locked: false, name: { ru: 'Что новенького', en: "What's New", ko: '새 소식', tr: 'Yenilikler' } },
-        { id: 'about', icon: '🌸', locked: false, name: { ru: 'Обо мне', en: 'About Me', ko: '작가 소개', tr: 'Hakkımda' } },
-        { id: 'stories', icon: '📖', locked: false, name: { ru: 'Рассказы', en: 'Stories', ko: '단편 소설', tr: 'Hikayeler' } },
-        { id: 'audio', icon: '🎧', locked: false, name: { ru: 'Аудиорассказы', en: 'Audio Stories', ko: '오디오북', tr: 'Sesli Hikayeler' } },
-        { id: 'books', icon: '📚', locked: false, name: { ru: 'Книги', en: 'Books', ko: '도서', tr: 'Kitaplar' } },
-        { id: 'method', icon: '🌍', locked: true, name: { ru: 'Метод вкрапления', en: 'Immersion Method', ko: '몰입 학습법', tr: 'Dalma Yöntemi' } }
+      sections:[
+        {id:'news',icon:'✨',locked:false,name:{ru:'Что новенького',en:"What's New",ko:'새 소식',tr:'Yenilikler'}},
+        {id:'about',icon:'🌸',locked:false,name:{ru:'Обо мне',en:'About Me',ko:'작가 소개',tr:'Hakkımda'}},
+        {id:'stories',icon:'📖',locked:false,name:{ru:'Рассказы',en:'Stories',ko:'단편 소설',tr:'Hikayeler'}},
+        {id:'audio',icon:'🎧',locked:false,name:{ru:'Аудиорассказы',en:'Audio Stories',ko:'오디오북',tr:'Sesli Hikayeler'}},
+        {id:'books',icon:'📚',locked:false,name:{ru:'Книги',en:'Books',ko:'도서',tr:'Kitaplar'}},
+        {id:'method',icon:'🌍',locked:true,name:{ru:'Метод вкрапления',en:'Immersion Method',ko:'몰입 학습법',tr:'Dalma Yöntemi'}}
       ],
-      items: [
-        { id: 1, section: 'news', type: 'story', lang: 'ru', title: 'Добро пожаловать во «Вкус инву»!', desc: 'Свежие истории, аудио и книги теперь собраны в одном уютном пространстве.', price: 0, link: '' },
-        { id: 2, section: 'books', type: 'book', lang: 'ru', title: 'Сборник историй «Вкус инву»', desc: 'Электронная версия с удобным чтением.', price: 500, link: 'https://gumroad.com' }
+      items:[
+        {id:1,section:'news',type:'story',lang:'ru',title:'Добро пожаловать во «Вкус инву»!',desc:'Свежие истории, аудио и книги теперь собраны в одном уютном пространстве.',price:0,link:''},
+        {id:2,section:'books',type:'book',lang:'ru',title:'Сборник историй «Вкус инву»',desc:'Электронная версия с удобным чтением.',price:500,link:'https://gumroad.com'}
       ]
     };
 
-    function saveState() { localStorage.setItem('nory_site_v2', JSON.stringify(state)); render(); }
-    function hasSub() { return state.isAdmin || Date.now() < state.subUntil; }
+    function saveState(){ localStorage.setItem('nory_site_v2', JSON.stringify(state)); render(); }
+    function hasSub(){ return state.isAdmin || Date.now() < state.subUntil; }
+    function setLang(l){ state.lang=l; document.querySelectorAll('.lang-tab').forEach(b=>b.classList.toggle('active',b.dataset.lang===l)); saveState(); }
+    function openModal(id){ document.getElementById(id).classList.add('open'); }
+    function closeModal(id){ document.getElementById(id).classList.remove('open'); }
 
-    function setLang(l) {
-      state.lang = l;
-      document.querySelectorAll('.lang-tab').forEach(b => b.classList.toggle('active', b.dataset.lang === l));
-      saveState();
-    }
-
-    function openModal(id) { document.getElementById(id).classList.add('open'); }
-    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
-
-    function activateCode() {
+    function activateCode(){
       const val = document.getElementById('code-input').value.trim().toUpperCase();
-      if (!val) return;
-      if (val === MASTER_CODE) {
-        state.isAdmin = true;
-        alert('Режим автора активирован!');
-      } else {
-        const found = state.promos.find(p => p.code.toUpperCase() === val);
-        if (!found) return alert('Код не найден. Проверьте правильность ввода.');
-        if (found.type === 'sub') {
-          state.subUntil = Date.now() + found.val * 86400000;
-          alert(`Подписка активирована на ${found.val} дн.!`);
-        } else if (found.type === 'discount') {
-          state.discount = found.val;
-          alert(`Активирована скидка ${found.val}% на книги!`);
-        }
+      if(!val) return;
+      if(val === MASTER_CODE){ state.isAdmin = true; alert('Панель автора включена!'); }
+      else {
+        const f = state.promos.find(p => p.code.toUpperCase() === val);
+        if(!f) return alert('Код не найден.');
+        if(f.type==='sub'){ state.subUntil = Date.now() + f.val*86400000; alert(`Подписка активирована на ${f.val} дн.!`); }
+        else { state.discount = f.val; alert(`Скидка ${f.val}% активирована!`); }
       }
-      document.getElementById('code-input').value = '';
-      closeModal('code-modal');
+      document.getElementById('code-input').value=''; closeModal('code-modal'); saveState();
+    }
+    function logoutAdmin(){ state.isAdmin=false; saveState(); }
+    function switchAdminTab(tab){ ['content','sections','promos'].forEach(t=>document.getElementById('admin-tab-'+t).style.display=t===tab?'block':'none'); }
+    function selectSection(id){
+      const sec = state.sections.find(s=>s.id===id);
+      if(sec && sec.locked && !hasSub()){ openModal('code-modal'); return; }
+      state.activeSection=id; saveState();
+    }
+    function addSection(){
+      const icon=document.getElementById('sec-icon').value||'✨', name=document.getElementById('sec-name').value.trim(), locked=document.getElementById('sec-locked').value==='true';
+      if(!name) return;
+      state.sections.push({id:'sec_'+Date.now(),icon,locked,name:{ru:name,en:name,ko:name,tr:name}});
+      document.getElementById('sec-name').value=''; saveState();
+    }
+    function renameSection(id){
+      const sec=state.sections.find(s=>s.id===id), n=prompt('Новое название ('+state.lang.toUpperCase()+'):',sec.name[state.lang]);
+      if(n && n.trim()){ sec.name[state.lang]=n.trim(); saveState(); }
+    }
+    function toggleLockSection(id){ const sec=state.sections.find(s=>s.id===id); sec.locked=!sec.locked; saveState(); }
+    function deleteSection(id){
+      if(state.sections.length<=1) return alert('Нельзя удалить последний раздел.');
+      state.sections=state.sections.filter(s=>s.id!==id);
+      if(state.activeSection===id) state.activeSection=state.sections[0].id;
       saveState();
     }
-
-    function logoutAdmin() { state.isAdmin = false; saveState(); }
-    function switchAdminTab(tab) {
-      ['content', 'sections', 'promos'].forEach(t => document.getElementById('admin-tab-' + t).style.display = t === tab ? 'block' : 'none');
-    }
-
-    function selectSection(id) {
-      const sec = state.sections.find(s => s.id === id);
-      if (sec && sec.locked && !hasSub()) { openModal('code-modal'); return; }
-      state.activeSection = id;
-      saveState();
-    }
-
-    function addSection() {
-      const icon = document.getElementById('sec-icon').value || '✨';
-      const name = document.getElementById('sec-name').value.trim();
-      const locked = document.getElementById('sec-locked').value === 'true';
-      if (!name) return;
-      const id = 'sec_' + Date.now();
-      state.sections.push({ id, icon, locked, name: { ru: name, en: name, ko: name, tr: name } });
-      document.getElementById('sec-name').value = '';
-      saveState();
-    }
-
-    function renameSection(id) {
-      const sec = state.sections.find(s => s.id === id);
-      const newName = prompt('Новое название раздела (' + state.lang.toUpperCase() + '):', sec.name[state.lang]);
-      if (newName && newName.trim()) { sec.name[state.lang] = newName.trim(); saveState(); }
-    }
-
-    function toggleLockSection(id) {
-      const sec = state.sections.find(s => s.id === id);
-      sec.locked = !sec.locked;
-      saveState();
-    }
-
-    function deleteSection(id) {
-      if (state.sections.length <= 1) return alert('Нельзя удалить последний раздел.');
-      state.sections = state.sections.filter(s => s.id !== id);
-      if (state.activeSection === id) state.activeSection = state.sections[0].id;
-      saveState();
-    }
-
-    function saveItem() {
-      const editId = document.getElementById('edit-item-id').value;
-      const data = {
-        id: editId ? Number(editId) : Date.now(),
-        section: document.getElementById('item-section').value,
-        type: document.getElementById('item-type').value,
-        lang: state.lang,
-        title: document.getElementById('item-title').value.trim(),
-        price: Number(document.getElementById('item-price').value) || 0,
-        link: document.getElementById('item-link').value.trim(),
-        desc: document.getElementById('item-desc').value.trim()
+    function saveItem(){
+      const editId=document.getElementById('edit-item-id').value;
+      const data={
+        id:editId?Number(editId):Date.now(), section:document.getElementById('item-section').value,
+        type:document.getElementById('item-type').value, lang:state.lang,
+        title:document.getElementById('item-title').value.trim(), price:Number(document.getElementById('item-price').value)||0,
+        link:document.getElementById('item-link').value.trim(), desc:document.getElementById('item-desc').value.trim()
       };
-      if (!data.title) return alert('Введите заголовок');
-      if (editId) {
-        const idx = state.items.findIndex(i => i.id === Number(editId));
-        state.items[idx] = data;
-      } else {
-        state.items.unshift(data);
-      }
-      document.getElementById('edit-item-id').value = '';
-      document.getElementById('item-title').value = '';
-      document.getElementById('item-price').value = '';
-      document.getElementById('item-link').value = '';
-      document.getElementById('item-desc').value = '';
-      document.getElementById('save-item-btn').textContent = '+ Добавить на сайт';
-      saveState();
+      if(!data.title) return alert('Введите заголовок');
+      if(editId) state.items[state.items.findIndex(i=>i.id===Number(editId))]=data;
+      else state.items.unshift(data);
+      ['edit-item-id','item-title','item-price','item-link','item-desc'].forEach(i=>document.getElementById(i).value='');
+      document.getElementById('save-item-btn').textContent='+ Добавить на сайт'; saveState();
     }
-
-    function editItem(id) {
-      const item = state.items.find(i => i.id === id);
-      document.getElementById('edit-item-id').value = item.id;
-      document.getElementById('item-section').value = item.section;
-      document.getElementById('item-type').value = item.type;
-      document.getElementById('item-title').value = item.title;
-      document.getElementById('item-price').value = item.price || '';
-      document.getElementById('item-link').value = item.link || '';
-      document.getElementById('item-desc').value = item.desc || '';
-      document.getElementById('save-item-btn').textContent = '💾 Сохранить изменения';
-      switchAdminTab('content');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+    function editItem(id){
+      const i=state.items.find(x=>x.id===id);
+      document.getElementById('edit-item-id').value=i.id; document.getElementById('item-section').value=i.section;
+      document.getElementById('item-type').value=i.type; document.getElementById('item-title').value=i.title;
+      document.getElementById('item-price').value=i.price||''; document.getElementById('item-link').value=i.link||'';
+      document.getElementById('item-desc').value=i.desc||''; document.getElementById('save-item-btn').textContent='💾 Сохранить';
+      switchAdminTab('content'); window.scrollTo({top:0,behavior:'smooth'});
     }
-
-    function deleteItem(id) { state.items = state.items.filter(i => i.id !== id); saveState(); }
-
-    function addPromo() {
-      const code = document.getElementById('promo-code').value.trim().toUpperCase();
-      const type = document.getElementById('promo-type').value;
-      const val = Number(document.getElementById('promo-val').value);
-      const note = document.getElementById('promo-note').value.trim();
-      if (!code || !val) return;
-      state.promos.push({ code, type, val, note });
-      document.getElementById('promo-code').value = '';
-      document.getElementById('promo-val').value = '';
-      document.getElementById('promo-note').value = '';
-      saveState();
+    function deleteItem(id){ state.items=state.items.filter(i=>i.id!==id); saveState(); }
+    function addPromo(){
+      const code=document.getElementById('promo-code').value.trim().toUpperCase(), type=document.getElementById('promo-type').value;
+      const val=Number(document.getElementById('promo-val').value), note=document.getElementById('promo-note').value.trim();
+      if(!code||!val) return;
+      state.promos.push({code,type,val,note});
+      ['promo-code','promo-val','promo-note'].forEach(i=>document.getElementById(i).value=''); saveState();
     }
+    function deletePromo(code){ state.promos=state.promos.filter(p=>p.code!==code); saveState(); }
 
-    function deletePromo(code) { state.promos = state.promos.filter(p => p.code !== code); saveState(); }
+    function render(){
+      const l=state.lang;
+      document.getElementById('admin-panel').classList.toggle('visible',state.isAdmin);
+      document.getElementById('status-badge').textContent=state.isAdmin?'👑 Автор':(hasSub()?'🔓 Подписка':(state.discount?`🏷️ -${state.discount}%`:'Гость'));
+      const nav=document.getElementById('nav-list'), secSel=document.getElementById('item-section'), admSec=document.getElementById('admin-sections-list');
+      nav.innerHTML=''; secSel.innerHTML=''; admSec.innerHTML='';
 
-    function render() {
-      const l = state.lang;
-      document.getElementById('admin-panel').classList.toggle('visible', state.isAdmin);
-      const badge = document.getElementById('status-badge');
-      badge.textContent = state.isAdmin ? '👑 Автор' : (hasSub() ? '🔓 Подписка активна' : (state.discount ? `🏷️ Скидка ${state.discount}%` : 'Гость'));
-
-      const nav = document.getElementById('nav-list');
-      const secSelect = document.getElementById('item-section');
-      const adminSecList = document.getElementById('admin-sections-list');
-      nav.innerHTML = ''; secSelect.innerHTML = ''; adminSecList.innerHTML = '';
-
-      state.sections.forEach(s => {
-        const sName = s.name[l] || s.name.ru;
-        const li = document.createElement('li');
-        li.className = 'nav-item' + (state.activeSection === s.id ? ' active' : '');
-        li.innerHTML = `<span>${s.icon} ${sName}</span><span>${s.locked ? '🔒' : ''}</span>`;
-        li.onclick = () => selectSection(s.id);
-        nav.appendChild(li);
-
-        secSelect.innerHTML += `<option value="${s.id}">${s.icon} ${sName}</option>`;
-        adminSecList.innerHTML += `
-          <div style="display:flex; justify-content:space-between; align-items:center; background:#fff; padding:6px 10px; border-radius:8px; border:1px solid #ddd;">
-            <span>${s.icon} <b>${sName}</b> (${s.locked ? '🔒 Закрыт' : '🔓 Открыт'})</span>
-            <div style="display:flex; gap:4px;">
-              <button class="btn btn-sm" onclick="renameSection('${s.id}')">✏️</button>
-              <button class="btn btn-sm" onclick="toggleLockSection('${s.id}')">${s.locked ? '🔓' : '🔒'}</button>
-              <button class="btn btn-sm btn-danger" onclick="deleteSection('${s.id}')">×</button>
-            </div>
-          </div>`;
+      state.sections.forEach(s=>{
+        const sName=s.name[l]||s.name.ru;
+        const li=document.createElement('li');
+        li.className='nav-item'+(state.activeSection===s.id?' active':'');
+        li.innerHTML=`<span>${s.icon} ${sName}</span><span>${s.locked?'🔒':''}</span>`;
+        li.onclick=()=>selectSection(s.id); nav.appendChild(li);
+        secSel.innerHTML+=`<option value="${s.id}">${s.icon} ${sName}</option>`;
+        admSec.innerHTML+=`<div style="display:flex;justify-content:space-between;align-items:center;background:#fff;padding:6px 10px;border-radius:8px;border:1px solid #ddd;"><span>${s.icon} <b>${sName}</b> (${s.locked?'🔒':'🔓'})</span><div style="display:flex;gap:4px;"><button class="btn btn-sm" onclick="renameSection('${s.id}')">✏️</button><button class="btn btn-sm" onclick="toggleLockSection('${s.id}')">${s.locked?'🔓':'🔒'}</button><button class="btn btn-sm btn-danger" onclick="deleteSection('${s.id}')">×</button></div></div>`;
       });
-
-      const promoList = document.getElementById('admin-promos-list');
-      promoList.innerHTML = state.promos.map(p => `
-        <div style="display:flex; justify-content:space-between; background:#fff; padding:6px 10px; border-radius:8px; margin-bottom:4px; border:1px solid #ddd;">
-          <span><b>${p.code}</b> — ${p.type === 'sub' ? p.val + ' дн. подписки' : 'Скидка ' + p.val + '%'} (${p.note || ''})</span>
-          <button class="btn btn-sm btn-danger" onclick="deletePromo('${p.code}')">×</button>
-        </div>`).join('');
-
-      const curSec = state.sections.find(s => s.id === state.activeSection) || state.sections[0];
+      document.getElementById('admin-promos-list').innerHTML=state.promos.map(p=>`<div style="display:flex;justify-content:space-between;background:#fff;padding:6px 10px;border-radius:8px;margin-bottom:4px;border:1px solid #ddd;"><span><b>${p.code}</b> — ${p.type==='sub'?p.val+' дн.':'-'+p.val+'%'} (${p.note||''})</span><button class="btn btn-sm btn-danger" onclick="deletePromo('${p.code}')">×</button></div>`).join('');
+      const curSec=state.sections.find(s=>s.id===state.activeSection)||state.sections[0];
+      document.getElementById('current-section-title').textContent=`${curSec.icon} ${curSec.name[l]||curSec.name.ru}`;
+      const grid=document.getElementById('cards-grid'), filtered=state.items.filter(i=>i.section===curSec.id&&(i.lang===l||!i.lang));
+      grid.innerHTML=filtered.length?'':'<p style="color:var(--muted)">В этом разделе пока пусто.</p>';
+      filtered.forEach(item=>{
+        let priceHtml='';
+        if(item.type==='book'&&item.price>0){ const fp=state.discount?Math.round(item.price*(1-state.discount/100)):item.price; priceHtml=`<div class="price-box">${state.discount?`<span class="old-price">${item.price} ₽</span>`:''}${fp} ₽</div>`; }
+        const btnText=item.type==='book'?'Купить / Скачать':(item.type==='audio'?'🎧 Слушать':'Читать'), tagText=item.type==='book'?'📚 Книга':(item.type==='audio'?'🎧 Аудио':'📖 История');
+        grid.innerHTML+=`<div class="card"><div><div class="card-tag">${tagText}</div><h3>${item.title}</h3><p>${item.desc}</p></div><div>${priceHtml}<div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;">${item.link?`<a href="${item.link}" target="_blank" class="btn btn-pink">${btnText}</a>`:''}${state.isAdmin?`<button class="btn btn-sm" onclick="editItem(${item.id})">✏️</button><button class="btn btn-sm btn-danger" onclick="deleteItem(${item.id})">🗑️</button>`:''}</div></div></div>`;
+      });
+    }
+    render();
+  </script>
+</body>
+</html>
