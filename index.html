@@ -181,7 +181,7 @@
     </main>
   </div>
 
-  <div class="modal-bg" id="code-modal">
+    <div class="modal-bg" id="code-modal">
     <div class="modal">
       <button class="modal-close" onclick="closeModal('code-modal')">×</button>
       <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.7rem;color:var(--purple);margin-bottom:8px;">🔑 Доступ и промокоды</h3>
@@ -193,11 +193,11 @@
       </div>
     </div>
   </div>
-  <script src="https://jsdelivr.net"></script>
   <script>
-    const SUPABASE_URL = 'https://supabase.co';
-    const SUPABASE_KEY = 'sb_publishable_IZVE02NJE-7sfWaG2_tYvQ_AyZ99WVm';
-    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+    const SB_ID = 'nmowijogfckksotsgexe';
+    const SB_URL = 'https://' + SB_ID + '.supabase.co';
+    const SB_KEY = 'sb_publishable_IZVE02NJE-7sfWaG2_tYvQ_AyZ99WVm';
+    const SB_HEADERS = { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY, 'Content-Type': 'application/json', 'Prefer': 'resolution=merge-duplicates' };
 
     let local = JSON.parse(localStorage.getItem('nory_user_v1')) || { lang:'ru', activeSection:'news', isAdmin:false, subUntil:0, discount:0 };
     let siteData = {
@@ -217,21 +217,30 @@
       ],
       items: [
         {id:1,section:'news',type:'story',lang:'ru',title:'Добро пожаловать во «Вкус инву»!',desc:'Свежие истории, аудио и книги теперь собраны в одном уютном пространстве.',price:0,link:''},
-        {id:2,section:'books',type:'book',lang:'ru',title:'Сборник историй «Вкус инву»',desc:'Электронная версия с удобным чтением.',price:500,link:'https://gumroad.com'}
+        {id:2,section:'books',type:'book',lang:'ru',title:'Сборник историй «Вкус инву»',desc:'Электронная версия с удобным чтением.',price:500,link:'https://' + 'gumroad.com'}
       ]
     };
-
     function saveLocal(){ localStorage.setItem('nory_user_v1', JSON.stringify(local)); render(); }
     async function saveCloud(){
       render();
-      const { error } = await sb.from('site_store').upsert({ id:'main', data:siteData, updated_at:new Date().toISOString() });
-      if(error) alert('Ошибка сохранения в облако: ' + error.message);
+      try {
+        const res = await fetch(SB_URL + '/rest/v1/site_store', {
+          method: 'POST', headers: SB_HEADERS,
+          body: JSON.stringify({ id:'main', data:siteData, updated_at:new Date().toISOString() })
+        });
+        if(!res.ok) alert('Ошибка сохранения в облако: ' + res.status);
+      } catch(e) { alert('Нет связи с облаком: ' + e.message); }
     }
     async function loadCloud(){
-      const { data } = await sb.from('site_store').select('data').eq('id','main').maybeSingle();
-      if(data && data.data){ siteData = { ...siteData, ...data.data }; }
-      else { await saveCloud(); }
       render();
+      try {
+        const res = await fetch(SB_URL + '/rest/v1/site_store?id=eq.main&select=data', { headers: SB_HEADERS });
+        if(res.ok){
+          const rows = await res.json();
+          if(rows && rows[0] && rows[0].data){ siteData = { ...siteData, ...rows[0].data }; render(); }
+          else { await saveCloud(); }
+        }
+      } catch(e) {}
     }
 
     function hasSub(){ return local.isAdmin || Date.now() < local.subUntil; }
@@ -293,7 +302,6 @@
         setTimeout(() => el.remove(), 2200);
       }
     }
-
     function logoutAdmin(){ local.isAdmin=false; saveLocal(); }
     function switchAdminTab(tab){ ['content','sections','promos','magic'].forEach(t=>document.getElementById('admin-tab-'+t).style.display=t===tab?'block':'none'); }
     function selectSection(id){
@@ -308,7 +316,7 @@
       document.getElementById('sec-name').value=''; saveCloud();
     }
     function renameSection(id){
-      const sec=state.sections.find(s=>s.id===id), n=prompt('Новое название ('+local.lang.toUpperCase()+'):',sec.name[local.lang]);
+      const sec=siteData.sections.find(s=>s.id===id), n=prompt('Новое название ('+local.lang.toUpperCase()+'):',sec.name[local.lang]);
       if(n && n.trim()){ sec.name[local.lang]=n.trim(); saveCloud(); }
     }
     function toggleLockSection(id){ const sec=siteData.sections.find(s=>s.id===id); sec.locked=!sec.locked; saveCloud(); }
@@ -318,7 +326,6 @@
       if(local.activeSection===id) local.activeSection=siteData.sections[0].id;
       saveCloud();
     }
-
     function saveItem(){
       const editId=document.getElementById('edit-item-id').value;
       const data={
