@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="google" content="notranslate">
-  <title>Nory Smit — Вкус инву</title>
+  <title>Нори Смит — Вкус инву</title>
   <link rel="icon" type="image/png" href="favicon.png">
   <link href="https://googleapis.com" rel="stylesheet">
   <style>
@@ -63,7 +63,10 @@
 <body class="notranslate" translate="no">
   <div class="header-wrap"><div class="header-gray"><div class="header-pink">
     <header class="header-main">
-      <div><div class="brand-title">Nory Smit</div><div class="brand-sub">Вкус инву</div></div>
+      <div>
+        <div class="brand-title" id="brand-title">Нори Смит</div>
+        <div class="brand-sub" id="brand-sub">Вкус инву</div>
+      </div>
       <div style="display:flex;gap:10px;align-items:center;">
         <span id="status-badge" class="magic-badge" onclick="spawnMagic(event)" title="Нажми ✨"></span>
         <button class="code-btn" onclick="openModal('code-modal')">🔑 Ввести код</button>
@@ -91,14 +94,14 @@
     <main class="main-area">
       <div class="admin-panel" id="admin-panel">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
-          <h3 style="color:var(--purple);">⚙️ Панель автора (Nory Smit)</h3>
+          <h3 style="color:var(--purple);">⚙️ Панель автора (Нори Смит)</h3>
           <button class="btn btn-sm btn-danger" onclick="logoutAdmin()">Выйти</button>
         </div>
         <div class="admin-tabs">
           <button class="btn btn-sm" onclick="switchAdminTab('content')">+ Контент</button>
           <button class="btn btn-sm" onclick="switchAdminTab('sections')">📂 Разделы</button>
           <button class="btn btn-sm btn-pink" onclick="switchAdminTab('promos')">🎁 Коды и акции</button>
-          <button class="btn btn-sm" style="background:#7e22ce;" onclick="switchAdminTab('magic')">✨ Праздник</button>
+          <button class="btn btn-sm" style="background:#7e22ce;" onclick="switchAdminTab('magic')">✨ Шапка и праздник</button>
         </div>
         <div id="admin-tab-content">
           <div class="admin-grid">
@@ -132,24 +135,24 @@
 
         <div id="admin-tab-promos" style="display:none;">
           <div style="background:#fff;padding:12px;border-radius:8px;border:1px solid #ddd;margin-bottom:12px;">
-            <b style="font-size:.9rem;color:var(--purple);">⚡ Автогенератор одноразовых кодов для оплаты (Продамус / Digiseller):</b>
+            <b style="font-size:.9rem;color:var(--purple);">⚡ Автогенератор одноразовых кодов для оплаты:</b>
             <div class="admin-grid" style="margin-top:8px;">
-              <input type="number" id="gen-count" value="20" placeholder="Сколько штук (напр. 20)">
+              <input type="number" id="gen-count" value="20" placeholder="Сколько штук">
               <select id="gen-type">
                 <option value="sub">Подписка на 30 дней</option>
                 <option value="discount">Скидка 50% на книги</option>
               </select>
               <button class="btn btn-pink" onclick="generateBatch()">🎲 Сгенерировать пачку</button>
             </div>
-            <textarea id="gen-output" rows="3" readonly placeholder="Здесь появится список кодов для копирования в платёжный сервис..." style="font-size:.82rem;background:#faf6ef;"></textarea>
+            <textarea id="gen-output" rows="3" readonly placeholder="Список кодов для копирования..." style="font-size:.82rem;background:#faf6ef;"></textarea>
           </div>
           <div class="admin-grid">
-            <input type="text" id="promo-code" placeholder="Свой код (напр. GIFT2027)">
+            <input type="text" id="promo-code" placeholder="Свой код">
             <select id="promo-type">
               <option value="discount">Скидка на книги (%)</option>
               <option value="sub">Подписка на 30 дней</option>
             </select>
-            <input type="number" id="promo-val" placeholder="Скидка % или дни (30)">
+            <input type="number" id="promo-val" placeholder="Скидка % или дни">
             <input type="text" id="promo-note" placeholder="Заметка">
           </div>
           <button class="btn" onclick="addPromo()">+ Добавить одиночный код</button>
@@ -157,9 +160,14 @@
         </div>
 
         <div id="admin-tab-magic" style="display:none;">
-          <p style="font-size:.88rem;color:var(--muted);margin-bottom:8px;">Вставь прямую ссылку на PNG-картинку или GIF без фона (реалистичные лепестки, блёстки, снежинки), которые будут вылетать при нажатии на «Гость»:</p>
+          <p style="font-size:.88rem;color:var(--muted);margin-bottom:6px;"><b>Подпись под именем в шапке</b> (для выбранного сейчас языка — оставь пустым, чтобы убрать):</p>
           <div class="admin-grid">
-            <input type="url" id="magic-img-url" placeholder="https://... (оставь пустым для золотых искр)">
+            <input type="text" id="sub-text-input" placeholder="Например: Вкус инву (или пусто)">
+            <button class="btn" onclick="saveSubText()">💾 Сохранить подпись</button>
+          </div>
+          <p style="font-size:.88rem;color:var(--muted);margin:10px 0 6px;"><b>Праздничный эффект</b> (прямая ссылка на PNG или GIF без фона, либо оставь пустым для золотых искр):</p>
+          <div class="admin-grid">
+            <input type="url" id="magic-img-url" placeholder="https://...">
             <button class="btn" style="background:#7e22ce;" onclick="saveMagic()">💾 Сохранить эффект</button>
           </div>
         </div>
@@ -184,8 +192,9 @@
   </div>
   <script>
     const MASTER_CODE = 'ADMIN777';
-    let state = JSON.parse(localStorage.getItem('nory_site_v3')) || {
+    let state = JSON.parse(localStorage.getItem('nory_site_v4')) || {
       lang:'ru', activeSection:'news', isAdmin:false, subUntil:0, discount:0, magicImg:'',
+      subtitles:{ ru:'Вкус инву', en:'Taste of Inwu', ko:'인우의 맛', tr:'İnwu Tadı' },
       promos:[
         {code:'CLUB30',type:'sub',val:30,oneTime:false,note:'Тестовая подписка 30 дн.'},
         {code:'FRIEND50',type:'discount',val:50,oneTime:false,note:'Скидка 50% для своих'}
@@ -204,7 +213,7 @@
       ]
     };
 
-    function saveState(){ localStorage.setItem('nory_site_v3', JSON.stringify(state)); render(); }
+    function saveState(){ localStorage.setItem('nory_site_v4', JSON.stringify(state)); render(); }
     function hasSub(){ return state.isAdmin || Date.now() < state.subUntil; }
     function setLang(l){ state.lang=l; document.querySelectorAll('.lang-tab').forEach(b=>b.classList.toggle('active',b.dataset.lang===l)); saveState(); }
     function openModal(id){ document.getElementById(id).classList.add('open'); }
@@ -239,16 +248,18 @@
       document.getElementById('gen-output').value = created.join('\n');
       saveState();
     }
+    function saveSubText(){
+      if(!state.subtitles) state.subtitles = {};
+      state.subtitles[state.lang] = document.getElementById('sub-text-input').value.trim();
+      alert('Подпись в шапке обновлена!'); saveState();
+    }
     function saveMagic(){ state.magicImg = document.getElementById('magic-img-url').value.trim(); alert('Эффект сохранён! Нажми на «Автор» или «Гость» в шапке.'); saveState(); }
     function spawnMagic(e){
       for(let i=0; i<16; i++){
         const el = document.createElement('div');
         el.className = 'magic-particle';
-        if(state.magicImg){
-          el.innerHTML = `<img src="${state.magicImg}" style="width:${18+Math.random()*16}px;height:auto;">`;
-        } else {
-          el.style.cssText = `width:8px;height:8px;border-radius:50%;background:radial-gradient(circle,#fff,#f9a8d4,#f21378);box-shadow:0 0 8px #f21378;`;
-        }
+        if(state.magicImg){ el.innerHTML = `<img src="${state.magicImg}" style="width:${18+Math.random()*16}px;height:auto;">`; }
+        else { el.style.cssText = `width:8px;height:8px;border-radius:50%;background:radial-gradient(circle,#fff,#f9a8d4,#f21378);box-shadow:0 0 8px #f21378;`; }
         el.style.left = (e.clientX + (Math.random()*40 - 20)) + 'px';
         el.style.top = (e.clientY + (Math.random()*20 - 10)) + 'px';
         el.style.setProperty('--dx', (Math.random()*200 - 100) + 'px');
@@ -281,6 +292,7 @@
       if(state.activeSection===id) state.activeSection=state.sections[0].id;
       saveState();
     }
+
     function saveItem(){
       const editId=document.getElementById('edit-item-id').value;
       const data={
@@ -315,8 +327,16 @@
 
     function render(){
       const l=state.lang;
+      const authorName = l==='ru' ? 'Нори Смит' : 'Nory Smit';
+      const subText = (state.subtitles && state.subtitles[l] !== undefined) ? state.subtitles[l] : (l==='ru' ? 'Вкус инву' : '');
+      document.getElementById('brand-title').textContent = authorName;
+      document.getElementById('brand-sub').textContent = subText;
+      document.getElementById('brand-sub').style.display = subText ? 'block' : 'none';
+      document.title = subText ? `${authorName} — ${subText}` : authorName;
+
       document.getElementById('admin-panel').classList.toggle('visible',state.isAdmin);
-      document.getElementById('magic-img-url').value=state.magicImg||'';
+      document.getElementById('sub-text-input').value = subText;
+      document.getElementById('magic-img-url').value = state.magicImg||'';
       document.getElementById('status-badge').textContent=state.isAdmin?'👑 Автор':(hasSub()?'🔓 Подписка':(state.discount?`🏷️ -${state.discount}%`:'Гость'));
       const nav=document.getElementById('nav-list'), secSel=document.getElementById('item-section'), admSec=document.getElementById('admin-sections-list');
       nav.innerHTML=''; secSel.innerHTML=''; admSec.innerHTML='';
