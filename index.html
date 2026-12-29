@@ -281,3 +281,68 @@
       if(state.activeSection===id) state.activeSection=state.sections[0].id;
       saveState();
     }
+    function saveItem(){
+      const editId=document.getElementById('edit-item-id').value;
+      const data={
+        id:editId?Number(editId):Date.now(), section:document.getElementById('item-section').value,
+        type:document.getElementById('item-type').value, lang:state.lang,
+        title:document.getElementById('item-title').value.trim(), price:Number(document.getElementById('item-price').value)||0,
+        link:document.getElementById('item-link').value.trim(), desc:document.getElementById('item-desc').value.trim()
+      };
+      if(!data.title) return alert('Введите заголовок');
+      if(editId) state.items[state.items.findIndex(i=>i.id===Number(editId))]=data;
+      else state.items.unshift(data);
+      ['edit-item-id','item-title','item-price','item-link','item-desc'].forEach(i=>document.getElementById(i).value='');
+      document.getElementById('save-item-btn').textContent='+ Добавить на сайт'; saveState();
+    }
+    function editItem(id){
+      const i=state.items.find(x=>x.id===id);
+      document.getElementById('edit-item-id').value=i.id; document.getElementById('item-section').value=i.section;
+      document.getElementById('item-type').value=i.type; document.getElementById('item-title').value=i.title;
+      document.getElementById('item-price').value=i.price||''; document.getElementById('item-link').value=i.link||'';
+      document.getElementById('item-desc').value=i.desc||''; document.getElementById('save-item-btn').textContent='💾 Сохранить';
+      switchAdminTab('content'); window.scrollTo({top:0,behavior:'smooth'});
+    }
+    function deleteItem(id){ state.items=state.items.filter(i=>i.id!==id); saveState(); }
+    function addPromo(){
+      const code=document.getElementById('promo-code').value.trim().toUpperCase(), type=document.getElementById('promo-type').value;
+      const val=Number(document.getElementById('promo-val').value), note=document.getElementById('promo-note').value.trim();
+      if(!code||!val) return;
+      state.promos.push({code,type,val,oneTime:false,note});
+      ['promo-code','promo-val','promo-note'].forEach(i=>document.getElementById(i).value=''); saveState();
+    }
+    function deletePromo(code){ state.promos=state.promos.filter(p=>p.code!==code); saveState(); }
+
+    function render(){
+      const l=state.lang;
+      document.getElementById('admin-panel').classList.toggle('visible',state.isAdmin);
+      document.getElementById('magic-img-url').value=state.magicImg||'';
+      document.getElementById('status-badge').textContent=state.isAdmin?'👑 Автор':(hasSub()?'🔓 Подписка':(state.discount?`🏷️ -${state.discount}%`:'Гость'));
+      const nav=document.getElementById('nav-list'), secSel=document.getElementById('item-section'), admSec=document.getElementById('admin-sections-list');
+      nav.innerHTML=''; secSel.innerHTML=''; admSec.innerHTML='';
+
+      state.sections.forEach(s=>{
+        const sName=s.name[l]||s.name.ru;
+        const li=document.createElement('li');
+        li.className='nav-item'+(state.activeSection===s.id?' active':'');
+        li.innerHTML=`<span>${s.icon} ${sName}</span><span>${s.locked?'🔒':''}</span>`;
+        li.onclick=()=>selectSection(s.id); nav.appendChild(li);
+        secSel.innerHTML+=`<option value="${s.id}">${s.icon} ${sName}</option>`;
+        admSec.innerHTML+=`<div style="display:flex;justify-content:space-between;align-items:center;background:#fff;padding:6px 10px;border-radius:8px;border:1px solid #ddd;"><span>${s.icon} <b>${sName}</b> (${s.locked?'🔒':'🔓'})</span><div style="display:flex;gap:4px;"><button class="btn btn-sm" onclick="renameSection('${s.id}')">✏️</button><button class="btn btn-sm" onclick="toggleLockSection('${s.id}')">${s.locked?'🔓':'🔒'}</button><button class="btn btn-sm btn-danger" onclick="deleteSection('${s.id}')">×</button></div></div>`;
+      });
+      document.getElementById('admin-promos-list').innerHTML=state.promos.slice(0,15).map(p=>`<div style="display:flex;justify-content:space-between;background:#fff;padding:5px 10px;border-radius:8px;margin-bottom:4px;border:1px solid #ddd;"><span><b>${p.code}</b> — ${p.type==='sub'?p.val+' дн.':'-'+p.val+'%'} ${p.oneTime?'(1 раз)':''}</span><button class="btn btn-sm btn-danger" onclick="deletePromo('${p.code}')">×</button></div>`).join('') + (state.promos.length>15?`<div style="color:var(--muted);font-size:.8rem;">...и ещё ${state.promos.length-15} кодов</div>`:'');
+      const curSec=state.sections.find(s=>s.id===state.activeSection)||state.sections[0];
+      document.getElementById('current-section-title').textContent=`${curSec.icon} ${curSec.name[l]||curSec.name.ru}`;
+      const grid=document.getElementById('cards-grid'), filtered=state.items.filter(i=>i.section===curSec.id&&(i.lang===l||!i.lang));
+      grid.innerHTML=filtered.length?'':'<p style="color:var(--muted)">В этом разделе пока пусто.</p>';
+      filtered.forEach(item=>{
+        let priceHtml='';
+        if(item.type==='book'&&item.price>0){ const fp=state.discount?Math.round(item.price*(1-state.discount/100)):item.price; priceHtml=`<div class="price-box">${state.discount?`<span class="old-price">${item.price} ₽</span>`:''}${fp} ₽</div>`; }
+        const btnText=item.type==='book'?'Купить / Скачать':(item.type==='audio'?'🎧 Слушать':'Читать'), tagText=item.type==='book'?'📚 Книга':(item.type==='audio'?'🎧 Аудио':'📖 История');
+        grid.innerHTML+=`<div class="card"><div><div class="card-tag">${tagText}</div><h3>${item.title}</h3><p>${item.desc}</p></div><div>${priceHtml}<div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;">${item.link?`<a href="${item.link}" target="_blank" class="btn btn-pink">${btnText}</a>`:''}${state.isAdmin?`<button class="btn btn-sm" onclick="editItem(${item.id})">✏️</button><button class="btn btn-sm btn-danger" onclick="deleteItem(${item.id})">🗑️</button>`:''}</div></div></div>`;
+      });
+    }
+    render();
+  </script>
+</body>
+</html>
