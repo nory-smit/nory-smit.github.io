@@ -1,295 +1,404 @@
 <!DOCTYPE html>
 <html lang="ru" translate="no">
 <head>
-<meta charset="UTF-8">
-<meta name="google" content="notranslate">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nory Smit — Вкус инву</title>
-<link href="https://googleapis.com" rel="stylesheet">
-<style>
-:root { --bg: #fbf9f5; --surface: #ffffff; --purple: #4a1570; --pink: #f21378; --grey: #9ca3af; --text: #2b262d; --muted: #6e6873; --border: #e6dfd5; }
-* { box-sizing: border-box; margin: 0; padding: 0; }
-body { font-family: 'Nunito', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
-.top-purple { background: var(--purple); color: #fff; padding: 22px 32px; }
-.header-inner { max-width: 1140px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
-.brand-box { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; }
-.author-name { font-family: 'Cormorant Garamond', serif; font-size: 48px; font-weight: 700; line-height: 1; color: #fff; }
-.brand-sub { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 24px; color: #f9a8d4; }
-.code-btn { background: rgba(255,255,255,0.14); color: #fff; border: 1px solid rgba(255,255,255,0.35); padding: 9px 18px; border-radius: 8px; cursor: pointer; font-family: inherit; font-size: 14px; font-weight: 600; }
-.code-btn:hover { background: var(--pink); border-color: var(--pink); }
-.stripe-pink { height: 6px; background: var(--pink); }
-.stripe-grey { height: 6px; background: var(--grey); }
-.status-bar { background: #fce7f3; color: var(--purple); text-align: center; padding: 8px 16px; font-size: 14px; font-weight: 700; display: none; }
-.workspace { max-width: 1140px; margin: 34px auto 60px; padding: 0 20px; display: flex; gap: 28px; align-items: flex-start; }
-.sidebar { width: 240px; flex-shrink: 0; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 6px; }
-.side-btn { text-align: left; background: transparent; border: none; padding: 11px 14px; border-radius: 9px; cursor: pointer; font-family: inherit; font-size: 15px; font-weight: 600; color: var(--text); }
-.side-btn:hover { background: #f5effa; color: var(--purple); }
-.side-btn.active { background: var(--purple); color: #fff; border-left: 4px solid var(--pink); }
-.socials { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border); display: flex; justify-content: space-around; font-size: 13px; }
-.socials a { color: var(--purple); text-decoration: none; font-weight: 700; }
-.folder-area { flex: 1; min-width: 0; }
-.folder-tabs { display: flex; gap: 6px; padding-left: 12px; position: relative; z-index: 2; }
-.f-tab { background: #ede6dc; border: 1px solid var(--border); border-bottom: none; padding: 9px 20px; border-radius: 12px 12px 0 0; cursor: pointer; font-family: inherit; font-size: 14px; font-weight: 700; color: var(--muted); }
-.f-tab.active { background: var(--surface); color: var(--purple); border-top: 3px solid var(--pink); padding-bottom: 11px; margin-bottom: -1px; }
-.folder-sheet { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 28px; min-height: 400px; }
-.section-head { font-family: 'Cormorant Garamond', serif; font-size: 32px; color: var(--purple); margin-bottom: 6px; }
-.section-sub { color: var(--muted); font-size: 15px; margin-bottom: 24px; }
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
-.card { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 20px; display: flex; flex-direction: column; justify-content: space-between; }
-.tag { display: inline-block; background: #f3e8ff; color: var(--purple); font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 5px; margin-bottom: 10px; width: fit-content; }
-.tag.new { background: #fce7f3; color: var(--pink); }
-.card h3 { font-family: 'Cormorant Garamond', serif; font-size: 23px; margin-bottom: 8px; }
-.card p { color: var(--muted); font-size: 14px; margin-bottom: 16px; }
-.price-box { font-size: 18px; font-weight: 700; color: var(--purple); margin-bottom: 10px; }
-.old-price { text-decoration: line-through; color: var(--grey); font-size: 14px; margin-right: 8px; }
-.btn-primary { background: var(--purple); color: #fff; border: none; padding: 10px 16px; border-radius: 8px; cursor: pointer; font-family: inherit; font-size: 14px; font-weight: 600; width: 100%; }
-.btn-primary:hover { background: var(--pink); }
-.locked { border-style: dashed; border-color: var(--pink); }
-.admin-panel { background: #fdf4ff; border: 2px solid var(--pink); border-radius: 12px; padding: 20px; margin-bottom: 24px; display: none; }
-.admin-form { display: grid; gap: 10px; max-width: 500px; }
-.admin-form input, .admin-form select, .admin-form textarea { padding: 10px; border: 1px solid var(--border); border-radius: 8px; font-family: inherit; }
-.modal-bg { position: fixed; inset: 0; background: rgba(43,38,45,0.55); display: none; align-items: center; justify-content: center; z-index: 200; padding: 20px; }
-.modal { background: var(--surface); max-width: 520px; width: 100%; padding: 28px; border-radius: 16px; position: relative; border-top: 5px solid var(--purple); max-height: 85vh; overflow-y: auto; }
-.modal input { width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 8px; margin: 12px 0; font-size: 15px; }
-.close-modal { position: absolute; top: 14px; right: 16px; background: none; border: none; font-size: 24px; cursor: pointer; color: var(--muted); }
-@media (max-width: 760px) { .workspace { flex-direction: column; } .sidebar { width: 100%; flex-direction: row; flex-wrap: wrap; } }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="google" content="notranslate">
+  <title>Nory Smit — Вкус инву</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    :root {
+      --bg-sand: #efe6d8;
+      --purple-deep: #4a1570;
+      --fuchsia: #f21378;
+      --gray-line: #9ca3af;
+      --card-bg: #faf6ef;
+      --text-main: #23172b;
+      --text-muted: #6b5e73;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg-sand); color: var(--text-main); font-family: 'Inter', sans-serif; line-height: 1.5; }
+    .header-wrap { position: relative; filter: drop-shadow(0 4px 10px rgba(35, 23, 43, 0.12)); }
+    .header-gray { background: var(--gray-line); clip-path: polygon(0 0, 100% 0, 100% 56%, 56% 100%, 0 100%); padding-bottom: 18px; }
+    .header-pink { background: var(--fuchsia); clip-path: polygon(0 0, 100% 0, 100% 55%, 56% 100%, 0 100%); padding-bottom: 18px; }
+    .header-main {
+      background: var(--purple-deep); color: #fff; padding: 28px 5% 44px;
+      clip-path: polygon(0 0, 100% 0, 100% 54%, 56% 100%, 0 100%);
+      display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 16px;
+    }
+    .brand-title { font-family: 'Cormorant Garamond', serif; font-size: 3.1rem; font-weight: 700; line-height: 1; letter-spacing: 0.5px; }
+    .brand-sub { font-family: 'Cormorant Garamond', serif; font-size: 1.35rem; font-style: italic; color: #e9d5ff; margin-top: 4px; }
+    .code-btn {
+      background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.35); color: #fff;
+      padding: 10px 18px; border-radius: 99px; cursor: pointer; font-weight: 500; font-size: 0.9rem; transition: 0.2s;
+    }
+    .code-btn:hover { background: var(--fuchsia); border-color: var(--fuchsia); }
+    .lang-tabs { display: flex; justify-content: flex-end; gap: 6px; padding: 0 5%; margin-top: -14px; position: relative; z-index: 10; }
+    .lang-tab {
+      background: #dfd3c0; border: 1px solid #cbbba2; border-bottom: none; padding: 7px 16px;
+      border-radius: 10px 10px 0 0; cursor: pointer; font-weight: 600; font-size: 0.85rem; color: var(--text-muted); transition: 0.2s;
+    }
+    .lang-tab.active { background: var(--card-bg); color: var(--purple-deep); padding-top: 10px; box-shadow: 0 -2px 6px rgba(0,0,0,0.05); }
+    .container {
+      max-width: 1200px; margin: 0 auto 50px; background: var(--card-bg); border-radius: 16px 0 16px 16px;
+      box-shadow: 0 8px 24px rgba(35, 23, 43, 0.06); display: grid; grid-template-columns: 260px 1fr; min-height: 600px; overflow: hidden;
+    }
+    .sidebar { background: #f3ece0; border-right: 1px solid #e2d6c3; padding: 24px 16px; display: flex; flex-direction: column; justify-content: space-between; }
+    .nav-list { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+    .nav-item {
+      padding: 11px 14px; border-radius: 10px; cursor: pointer; font-weight: 500; display: flex;
+      justify-content: space-between; align-items: center; transition: 0.2s; color: var(--text-main);
+    }
+    .nav-item:hover { background: #e6dac6; }
+    .nav-item.active { background: var(--purple-deep); color: #fff; }
+    .socials { margin-top: 24px; padding-top: 16px; border-top: 1px solid #dfd2be; display: flex; gap: 8px; flex-wrap: wrap; }
+    .socials a { text-decoration: none; font-size: 0.85rem; color: var(--purple-deep); background: #e8decb; padding: 6px 12px; border-radius: 8px; font-weight: 600; }
+    .main-area { padding: 32px; }
+    .section-header { margin-bottom: 24px; border-bottom: 1px solid #e6dac6; padding-bottom: 14px; }
+    .section-header h2 { font-family: 'Cormorant Garamond', serif; font-size: 2.2rem; color: var(--purple-deep); }
+    .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 20px; }
+    .card {
+      background: #fff; border: 1px solid #e6dac6; border-radius: 12px; padding: 20px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+    }
+    .card-tag { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.5px; color: var(--fuchsia); font-weight: 700; }
+    .card h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.45rem; line-height: 1.2; }
+    .card p { font-size: 0.92rem; color: var(--text-muted); }
+    .price-box { font-weight: 700; font-size: 1.05rem; color: var(--purple-deep); }
+    .old-price { text-decoration: line-through; color: var(--text-muted); font-size: 0.85rem; margin-right: 6px; font-weight: 400; }
+    .btn {
+      background: var(--purple-deep); color: #fff; border: none; padding: 9px 15px; border-radius: 8px;
+      cursor: pointer; font-weight: 500; font-size: 0.88rem; text-decoration: none; display: inline-block; text-align: center;
+    }
+    .btn-pink { background: var(--fuchsia); }
+    .btn-sm { padding: 5px 10px; font-size: 0.8rem; }
+    .btn-danger { background: #dc2626; }
+    .admin-panel {
+      background: #f5effa; border: 2px dashed var(--purple-deep); border-radius: 12px; padding: 20px; margin-bottom: 28px; display: none;
+    }
+    .admin-panel.visible { display: block; }
+    .admin-tabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+    .admin-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-bottom: 12px; }
+    input, select, textarea { width: 100%; padding: 9px 12px; border: 1px solid #cbbba2; border-radius: 8px; font-family: inherit; font-size: 0.9rem; }
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(25, 14, 34, 0.65); display: none; align-items: center; justify-content: center; z-index: 100; padding: 16px;
+    }
+    .modal-bg.open { display: flex; }
+    .modal { background: var(--card-bg); max-width: 420px; width: 100%; border-radius: 16px; padding: 28px; position: relative; box-shadow: 0 20px 40px rgba(0,0,0,0.25); }
+    .modal-close { position: absolute; top: 14px; right: 16px; background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--text-muted); }
+    @media (max-width: 768px) { .container { grid-template-columns: 1fr; } .header-main { clip-path: none; } .header-pink, .header-gray { clip-path: none; padding-bottom: 6px; } }
+  </style>
 </head>
-<body class="notranslate">
-<div class="status-bar" id="statusBar"></div>
-<header>
-  <div class="top-purple">
-    <div class="header-inner">
-      <div class="brand-box">
-        <div class="author-name">Nory Smit</div>
-        <div class="brand-sub">Вкус инву</div>
+<body class="notranslate" translate="no">
+  <div class="header-wrap">
+    <div class="header-gray">
+      <div class="header-pink">
+        <header class="header-main">
+          <div>
+            <div class="brand-title">Nory Smit</div>
+            <div class="brand-sub" id="ui-subtitle">Вкус инву</div>
+          </div>
+          <div style="display:flex; gap:10px; align-items:center;">
+            <span id="status-badge" style="font-size:0.82rem; background:rgba(255,255,255,0.15); padding:5px 12px; border-radius:99px;"></span>
+            <button class="code-btn" onclick="openModal('code-modal')" id="ui-code-btn">🔑 Ввести код</button>
+          </div>
+        </header>
       </div>
-      <button class="code-btn" onclick="openCodeModal()" id="btnEnterCode">🔑 Ввести код</button>
     </div>
   </div>
-  <div class="stripe-pink"></div>
-  <div class="stripe-grey"></div>
-</header>
 
-<div class="workspace">
-  <aside class="sidebar">
-    <button class="side-btn active" onclick="setTab('news', this)" id="navNews">✨ Что новенького</button>
-    <button class="side-btn" onclick="setTab('about', this)" id="navAbout">🌸 Обо мне</button>
-    <button class="side-btn" onclick="setTab('free', this)" id="navFree">📖 Рассказы</button>
-    <button class="side-btn" onclick="setTab('audio', this)" id="navAudio">🎧 Аудиорассказы</button>
-    <button class="side-btn" onclick="setTab('books', this)" id="navBooks">📚 Книги</button>
-    <button class="side-btn" onclick="setTab('club', this)" id="navClub">🔒 Закрытый клуб</button>
-    <button class="side-btn" onclick="setTab('mix', this)" id="navMix">🌍 Метод вкрапления</button>
-    <div class="socials">
-      <a href="#" target="_blank">YouTube</a>
-      <a href="#" target="_blank">ВК</a>
-      <a href="#" target="_blank">Дзен</a>
-    </div>
-  </aside>
+  <div class="lang-tabs" id="lang-tabs">
+    <button class="lang-tab active" data-lang="ru" onclick="setLang('ru')">RU • Русский</button>
+    <button class="lang-tab" data-lang="en" onclick="setLang('en')">EN • English</button>
+    <button class="lang-tab" data-lang="ko" onclick="setLang('ko')">KO • 한국어</button>
+    <button class="lang-tab" data-lang="tr" onclick="setLang('tr')">TR • Türkçe</button>
+  </div>
 
-  <main class="folder-area">
-    <div class="folder-tabs">
-      <button class="f-tab active" onclick="setLang('ru', this)">RU • Русский</button>
-      <button class="f-tab" onclick="setLang('en', this)">EN • English</button>
-      <button class="f-tab" onclick="setLang('ko', this)">KO • 한국어</button>
-      <button class="f-tab" onclick="setLang('tr', this)">TR • Türkçe</button>
-    </div>
+  <div class="container">
+    <aside class="sidebar">
+      <ul class="nav-list" id="nav-list"></ul>
+      <div class="socials">
+        <a href="https://youtube.com" target="_blank">YouTube</a>
+        <a href="https://vk.com" target="_blank">ВК</a>
+        <a href="https://dzen.ru" target="_blank">Дзен</a>
+      </div>
+    </aside>
 
-    <div class="folder-sheet">
-      <div class="admin-panel" id="adminPanel">
-        <h3>Панель автора (Nory Smit)</h3>
-        <div class="admin-form">
-          <select id="newType">
-            <option value="news">Что новенького</option>
-            <option value="free">Бесплатный рассказ</option>
-            <option value="audio">Аудиорассказ</option>
-            <option value="books">Платная книга</option>
-            <option value="club">Закрытый клуб</option>
-            <option value="mix">Метод вкрапления (RU)</option>
-          </select>
-          <input type="text" id="newTitle" placeholder="Заголовок">
-          <input type="text" id="newDesc" placeholder="Краткое описание">
-          <input type="number" id="newPrice" placeholder="Цена в рублях (для книг)">
-          <textarea id="newText" rows="4" placeholder="Полный текст..."></textarea>
-          <button class="btn-primary" onclick="addNewItem()">+ Добавить на сайт</button>
+    <main class="main-area">
+      <div class="admin-panel" id="admin-panel">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+          <h3 style="color:var(--purple-deep);">⚙️ Панель автора (Nory Smit)</h3>
+          <button class="btn btn-sm btn-danger" onclick="logoutAdmin()">Выйти из админки</button>
+        </div>
+        <div class="admin-tabs">
+          <button class="btn btn-sm" onclick="switchAdminTab('content')">+ Контент</button>
+          <button class="btn btn-sm" onclick="switchAdminTab('sections')">📂 Разделы меню</button>
+          <button class="btn btn-sm btn-pink" onclick="switchAdminTab('promos')">🎁 Подарки и скидки</button>
+        </div>
+
+        <div id="admin-tab-content">
+          <div class="admin-grid">
+            <select id="item-section"></select>
+            <select id="item-type">
+              <option value="story">Бесплатный рассказ</option>
+              <option value="audio">Аудиорассказ</option>
+              <option value="book">Платная книга</option>
+            </select>
+            <input type="text" id="item-title" placeholder="Заголовок">
+            <input type="number" id="item-price" placeholder="Цена в ₽ (для книг)">
+            <input type="url" id="item-link" placeholder="Ссылка на оплату / чтение / файл">
+          </div>
+          <textarea id="item-desc" rows="2" placeholder="Описание или текст истории..." style="margin-bottom:10px;"></textarea>
+          <input type="hidden" id="edit-item-id">
+          <button class="btn" onclick="saveItem()" id="save-item-btn">+ Добавить на сайт</button>
+        </div>
+
+        <div id="admin-tab-sections" style="display:none;">
+          <div class="admin-grid">
+            <input type="text" id="sec-icon" placeholder="Эмодзи (напр. 🌍)" value="✨">
+            <input type="text" id="sec-name" placeholder="Название раздела (текущий язык)">
+            <select id="sec-locked">
+              <option value="false">🔓 Открыт для всех</option>
+              <option value="true">🔒 Только по подписке (30 дней)</option>
+            </select>
+          </div>
+          <button class="btn" onclick="addSection()">+ Добавить раздел в меню</button>
+          <div id="admin-sections-list" style="margin-top:14px; display:flex; flex-direction:column; gap:6px;"></div>
+        </div>
+
+        <div id="admin-tab-promos" style="display:none;">
+          <div class="admin-grid">
+            <input type="text" id="promo-code" placeholder="Код (напр. GIFT2027)">
+            <select id="promo-type">
+              <option value="discount">Скидка на книги (%)</option>
+              <option value="sub">Подписка на 30 дней</option>
+            </select>
+            <input type="number" id="promo-val" placeholder="Скидка % (напр. 50) или дни (30)">
+            <input type="text" id="promo-note" placeholder="Для кого / акция">
+          </div>
+          <button class="btn btn-pink" onclick="addPromo()">+ Создать код / акцию</button>
+          <div id="admin-promos-list" style="margin-top:14px; font-size:0.88rem;"></div>
         </div>
       </div>
 
-      <h1 class="section-head" id="secTitle">Что новенького</h1>
-      <p class="section-sub" id="secSub">Свежие истории, анонсы книг и обновления проекта «Вкус инву».</p>
-      <div id="sheetBody"></div>
+      <div class="section-header">
+        <h2 id="current-section-title"></h2>
+        <p id="current-section-desc" style="color:var(--text-muted); margin-top:4px;"></p>
+      </div>
+      <div class="cards-grid" id="cards-grid"></div>
+    </main>
+  </div>
+
+  <div class="modal-bg" id="code-modal">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal('code-modal')">×</button>
+      <h3 style="font-family:'Cormorant Garamond',serif; font-size:1.7rem; color:var(--purple-deep); margin-bottom:8px;">🔑 Доступ и промокоды</h3>
+      <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:14px;">Введите код подписки (<b>CLUB30</b>), промокод на скидку (<b>FRIEND50</b>) или код автора.</p>
+      <input type="text" id="code-input" placeholder="Введите код..." style="margin-bottom:12px;">
+      <button class="btn" style="width:100%;" onclick="activateCode()">Активировать</button>
+      <div style="margin-top:16px; padding-top:12px; border-top:1px solid #e2d6c3; font-size:0.85rem; color:var(--text-muted);">
+        Нет кода подписки? <a href="https://payform.ru" target="_blank" style="color:var(--fuchsia); font-weight:600;">Оформить доступ на 30 дней →</a>
+      </div>
     </div>
-  </main>
-</div>
-
-<div class="modal-bg" id="codeModal">
-  <div class="modal">
-    <button class="close-modal" onclick="closeModals()">×</button>
-    <h3>Ввести код доступа</h3>
-    <p style="font-size:14px;color:var(--muted);">Введите код подписки (CLUB30), скидки 50% (FRIEND50) или код автора.</p>
-    <input type="text" id="codeInput" placeholder="Код...">
-    <button class="btn-primary" onclick="applyCode()">Активировать</button>
   </div>
-</div>
+  <script>
+    const MASTER_CODE = 'ADMIN777';
+    let state = JSON.parse(localStorage.getItem('nory_site_v2')) || {
+      lang: 'ru',
+      activeSection: 'news',
+      isAdmin: false,
+      subUntil: 0,
+      discount: 0,
+      promos: [
+        { code: 'CLUB30', type: 'sub', val: 30, note: 'Подписка на закрытые разделы (30 дней)' },
+        { code: 'FRIEND50', type: 'discount', val: 50, note: 'Скидка 50% для своих' }
+      ],
+      sections: [
+        { id: 'news', icon: '✨', locked: false, name: { ru: 'Что новенького', en: "What's New", ko: '새 소식', tr: 'Yenilikler' } },
+        { id: 'about', icon: '🌸', locked: false, name: { ru: 'Обо мне', en: 'About Me', ko: '작가 소개', tr: 'Hakkımda' } },
+        { id: 'stories', icon: '📖', locked: false, name: { ru: 'Рассказы', en: 'Stories', ko: '단편 소설', tr: 'Hikayeler' } },
+        { id: 'audio', icon: '🎧', locked: false, name: { ru: 'Аудиорассказы', en: 'Audio Stories', ko: '오디오북', tr: 'Sesli Hikayeler' } },
+        { id: 'books', icon: '📚', locked: false, name: { ru: 'Книги', en: 'Books', ko: '도서', tr: 'Kitaplar' } },
+        { id: 'method', icon: '🌍', locked: true, name: { ru: 'Метод вкрапления', en: 'Immersion Method', ko: '몰입 학습법', tr: 'Dalma Yöntemi' } }
+      ],
+      items: [
+        { id: 1, section: 'news', type: 'story', lang: 'ru', title: 'Добро пожаловать во «Вкус инву»!', desc: 'Свежие истории, аудио и книги теперь собраны в одном уютном пространстве.', price: 0, link: '' },
+        { id: 2, section: 'books', type: 'book', lang: 'ru', title: 'Сборник историй «Вкус инву»', desc: 'Электронная версия с удобным чтением.', price: 500, link: 'https://gumroad.com' }
+      ]
+    };
 
-<div class="modal-bg" id="readModal">
-  <div class="modal">
-    <button class="close-modal" onclick="closeModals()">×</button>
-    <h3 id="readTitle"></h3>
-    <div id="readBody" style="margin-top:14px;white-space:pre-line;font-size:16px;"></div>
-  </div>
-</div>
-<script>
-let currentLang = 'ru';
-let currentTab = 'news';
-let hasClubAccess = false;
-let hasDiscount50 = false;
+    function saveState() { localStorage.setItem('nory_site_v2', JSON.stringify(state)); render(); }
+    function hasSub() { return state.isAdmin || Date.now() < state.subUntil; }
 
-let items = [
-  { type: 'news', badge: 'НОВОЕ', title: { ru: 'Добро пожаловать в «Вкус инву»!', en: 'Welcome to Vkus Invu!', ko: '환영합니다!', tr: 'Hoş Geldiniz!' }, desc: { ru: 'Здесь собраны все мои рассказы, аудиоистории и книги на 4 языках.', en: 'All my stories, audio tales, and books in 4 languages.', ko: '4개 국어로 만나는 저의 모든 이야기와 도서입니다.', tr: '4 dilde tüm hikayelerim ve kitaplarım burada.' }, text: 'Следите за обновлениями! Новые рассказы выходят каждую неделю.' },
-  { type: 'free', title: { ru: 'Письмо из ночного поезда', en: 'Letter from the Night Train', ko: '야간 열차에서 온 편지', tr: 'Gece Treninden Mektup' }, desc: { ru: 'Трогательная история о случайной встрече.', en: 'A touching story about a chance encounter.', ko: '우연한 만남에 대한 감동적인 이야기.', tr: 'Tesadüfi bir karşılaşma hakkında dokunaklı bir hikaye.' }, text: 'Здесь будет полный текст вашего рассказа...' },
-  { type: 'audio', title: { ru: 'Аудиорассказ: Дождь за окном', en: 'Audio: Rain Outside', ko: '오디오북: 창밖의 비', tr: 'Sesli Hikaye: Penceredeki Yağmur' }, desc: { ru: 'Слушать озвучку с YouTube / Дзена.', en: 'Listen to the narrated story.', ko: '낭독 버전으로 감상하세요.', tr: 'Seslendirmeli hikayeyi dinleyin.' }, text: 'Сюда мы вставим плеер с вашим аудио или ссылку на выпуск.' },
-  { type: 'books', price: 500, title: { ru: 'Когда гаснут фонари (Роман)', en: 'When the Streetlights Fade', ko: '가로등이 꺼질 때', tr: 'Sokak Lambaları Söndüğünde' }, desc: { ru: 'Полная электронная книга (EPUB, PDF).', en: 'Full digital book edition.', ko: '전자책 완결판.', tr: 'Tam dijital kitap sürümü.' } },
-  { type: 'club', title: { ru: 'Закрытая глава: Тайна старого дома', en: 'Secret Chapter: Old House Mystery', ko: '비밀 챕터: 오래된 집의 비밀', tr: 'Gizli Bölüm: Eski Evin Sırrı' }, desc: { ru: 'Доступно только по подписке на 30 дней.', en: 'Available with a 30-day pass.', ko: '30일 구독권으로 열람 가능합니다.', tr: '30 günlük abonelik ile okunabilir.' }, text: 'Эксклюзивный текст для подписчиков закрытого клуба.' },
-  { type: 'mix', title: { ru: 'Утро в Сеуле (RU + KO)', en: 'Утро в Сеуле (RU + KO)', ko: 'Утро в Сеуле (RU + KO)', tr: 'Утро в Сеуле (RU + KO)' }, desc: { ru: 'Рассказ на русском с вкраплением корейских слов.', en: 'Russian story with Korean immersion.', ko: '한국어 단어가 섞인 러시아어 이야기.', tr: 'Korece kelimelerle harmanlanmış Rusça hikaye.' }, text: 'Она открыла окно и тихо сказала: «안녕 (привет), новый день»...' }
-];
-
-const ui = {
-  ru: {
-    btnCode: '🔑 Ввести код',
-    nav: { news: '✨ Что новенького', about: '🌸 Обо мне', free: '📖 Рассказы', audio: '🎧 Аудиорассказы', books: '📚 Книги', club: '🔒 Закрытый клуб', mix: '🌍 Метод вкрапления' },
-    heads: { news: ['Что новенького', 'Свежие истории и анонсы проекта.'], about: ['Обо мне', 'Немного об авторе «Вкус инву».'], free: ['Бесплатные рассказы', 'Истории для чтения на сайте.'], audio: ['Аудиорассказы', 'Истории в озвучке.'], books: ['Книги', 'Полные произведения на 4 языках.'], club: ['Закрытый клуб', 'Рассказы по подписке на 30 дней.'], mix: ['Метод вкрапления', 'Истории для изучения языка (пока на русском).'] },
-    aboutText: 'Привет! Я Nory Smit. Пишу истории, которые согревают и помогают влюбиться в иностранные языки.',
-    readBtn: 'Открыть', buyBtn: 'Купить книгу', passBtn: 'Открыть по коду (30 дней)', locked: 'По подписке'
-  },
-  en: {
-    btnCode: '🔑 Enter Code',
-    nav: { news: '✨ What’s New', about: '🌸 About Me', free: '📖 Stories', audio: '🎧 Audio Stories', books: '📚 Books', club: '🔒 Private Club', mix: '🌍 Blended Method' },
-    heads: { news: ['What’s New', 'Latest stories and updates.'], about: ['About Me', 'About the author.'], free: ['Free Stories', 'Short stories to read online.'], audio: ['Audio Stories', 'Narrated tales.'], books: ['Books', 'Full books in 4 languages.'], club: ['Private Club', 'Exclusive 30-day pass stories.'], mix: ['Blended Method', 'Language stories (currently in Russian).'] },
-    aboutText: 'Hi! I am Nory Smit. I write stories that stay with you and inspire language learning.',
-    readBtn: 'Open', buyBtn: 'Buy Book', passBtn: 'Unlock with Code', locked: 'Members Only'
-  },
-  ko: {
-    btnCode: '🔑 코드 입력',
-    nav: { news: '✨ 새로운 소식', about: '🌸 작가 소개', free: '📖 무료 단편', audio: '🎧 오디오북', books: '📚 도서', club: '🔒 비공개 클럽', mix: '🌍 혼합 학습법' },
-    heads: { news: ['새로운 소식', '최신 이야기와 출간 소식.'], about: ['작가 소개', '작가 Nory Smit 소개.'], free: ['무료 단편', '바로 읽을 수 있는 이야기.'], audio: ['오디오북', '낭독 이야기.'], books: ['도서', '4개 국어 장편 소설.'], club: ['비공개 클럽', '30일 구독 전용 스토리.'], mix: ['혼합 학습법', '혼합 읽기 스토리 (러시아어 제공).'] },
-    aboutText: '안녕하세요! 작가 Nory Smit입니다. 마음을 울리는 이야기를 씁니다.',
-    readBtn: '읽기', buyBtn: '구매하기', passBtn: '코드로 열기', locked: '구독자 전용'
-  },
-  tr: {
-    btnCode: '🔑 Kod Girin',
-    nav: { news: '✨ Yenilikler', about: '🌸 Hakkımda', free: '📖 Hikayeler', audio: '🎧 Sesli Hikayeler', books: '📚 Kitaplar', club: '🔒 Özel Kulüp', mix: '🌍 Harmanlanmış Yöntem' },
-    heads: { news: ['Yenilikler', 'En yeni hikayeler ve duyurular.'], about: ['Hakkımda', 'Yazar Nory Smit hakkında.'], free: ['Ücretsiz Hikayeler', 'Sitede okuyabileceğiniz hikayeler.'], audio: ['Sesli Hikayeler', 'Seslendirilmiş hikayeler.'], books: ['Kitaplar', '4 dilde tam kitaplar.'], club: ['Özel Kulüp', '30 günlük abonelik hikayeleri.'], mix: ['Harmanlanmış Yöntem', 'Dil öğrenme hikayeleri (şu an Rusça).'] },
-    aboutText: 'Merhaba! Ben Nory Smit. Kalbinize dokunan hikayeler yazıyorum.',
-    readBtn: 'Oku', buyBtn: 'Satın Al', passBtn: 'Kod ile Aç', locked: 'Üyelere Özel'
-  }
-};
-function setLang(lang, btn) {
-  currentLang = lang;
-  document.querySelectorAll('.f-tab').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-  const t = ui[lang];
-  document.getElementById('btnEnterCode').innerText = t.btnCode;
-  document.getElementById('navNews').innerText = t.nav.news;
-  document.getElementById('navAbout').innerText = t.nav.about;
-  document.getElementById('navFree').innerText = t.nav.free;
-  document.getElementById('navAudio').innerText = t.nav.audio;
-  document.getElementById('navBooks').innerText = t.nav.books;
-  document.getElementById('navClub').innerText = t.nav.club;
-  document.getElementById('navMix').innerText = t.nav.mix;
-  render();
-}
-
-function setTab(tab, btn) {
-  currentTab = tab;
-  document.querySelectorAll('.side-btn').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-  render();
-}
-
-function render() {
-  const t = ui[currentLang];
-  document.getElementById('secTitle').innerText = t.heads[currentTab][0];
-  document.getElementById('secSub').innerText = t.heads[currentTab][1];
-  const body = document.getElementById('sheetBody');
-
-  if (currentTab === 'about') {
-    body.innerHTML = '<div class="card"><p style="font-size:16px;color:var(--text);margin:0;">' + t.aboutText + '</p></div>';
-    return;
-  }
-
-  const grid = document.createElement('div');
-  grid.className = 'grid';
-  const filtered = items.filter(i => i.type === currentTab);
-
-  filtered.forEach((item, idx) => {
-    const card = document.createElement('div');
-    card.className = 'card';
-
-    if (item.type === 'books') {
-      const finalPrice = hasDiscount50 ? Math.round(item.price * 0.5) : item.price;
-      const priceHtml = hasDiscount50 ? '<span class="old-price">' + item.price + ' ₽</span>' + finalPrice + ' ₽ (-50%)' : item.price + ' ₽';
-      card.innerHTML = '<div><span class="tag">' + currentLang.toUpperCase() + '</span><h3>' + item.title[currentLang] + '</h3><p>' + item.desc[currentLang] + '</p></div><div><div class="price-box">' + priceHtml + '</div><button class="btn-primary" onclick="alert(\'Оплата книги: ' + finalPrice + ' ₽\')">' + t.buyBtn + '</button></div>';
-    } else if (item.type === 'club' && !hasClubAccess) {
-      card.classList.add('locked');
-      card.innerHTML = '<div><span class="tag new">🔒 ' + t.locked + '</span><h3>' + item.title[currentLang] + '</h3><p>' + item.desc[currentLang] + '</p></div><button class="btn-primary" onclick="openCodeModal()">' + t.passBtn + '</button>';
-    } else {
-      const tagClass = item.badge ? 'tag new' : 'tag';
-      const tagText = item.badge || currentLang.toUpperCase();
-      card.innerHTML = '<div><span class="' + tagClass + '">' + tagText + '</span><h3>' + item.title[currentLang] + '</h3><p>' + item.desc[currentLang] + '</p></div><button class="btn-primary" onclick="openStory(\'' + item.type + '\',' + idx + ')">' + t.readBtn + '</button>';
+    function setLang(l) {
+      state.lang = l;
+      document.querySelectorAll('.lang-tab').forEach(b => b.classList.toggle('active', b.dataset.lang === l));
+      saveState();
     }
-    grid.appendChild(card);
-  });
 
-  body.innerHTML = '';
-  body.appendChild(grid);
-}
+    function openModal(id) { document.getElementById(id).classList.add('open'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
 
-function openStory(type, idx) {
-  const item = items.filter(i => i.type === type)[idx];
-  if (!item) return;
-  document.getElementById('readTitle').innerText = item.title[currentLang];
-  document.getElementById('readBody').innerText = item.text;
-  document.getElementById('readModal').style.display = 'flex';
-}
+    function activateCode() {
+      const val = document.getElementById('code-input').value.trim().toUpperCase();
+      if (!val) return;
+      if (val === MASTER_CODE) {
+        state.isAdmin = true;
+        alert('Режим автора активирован!');
+      } else {
+        const found = state.promos.find(p => p.code.toUpperCase() === val);
+        if (!found) return alert('Код не найден. Проверьте правильность ввода.');
+        if (found.type === 'sub') {
+          state.subUntil = Date.now() + found.val * 86400000;
+          alert(`Подписка активирована на ${found.val} дн.!`);
+        } else if (found.type === 'discount') {
+          state.discount = found.val;
+          alert(`Активирована скидка ${found.val}% на книги!`);
+        }
+      }
+      document.getElementById('code-input').value = '';
+      closeModal('code-modal');
+      saveState();
+    }
 
-function openCodeModal() { document.getElementById('codeModal').style.display = 'flex'; }
-function closeModals() { document.querySelectorAll('.modal-bg').forEach(m => m.style.display = 'none'); }
+    function logoutAdmin() { state.isAdmin = false; saveState(); }
+    function switchAdminTab(tab) {
+      ['content', 'sections', 'promos'].forEach(t => document.getElementById('admin-tab-' + t).style.display = t === tab ? 'block' : 'none');
+    }
 
-function applyCode() {
-  const val = document.getElementById('codeInput').value.trim().toUpperCase();
-  const bar = document.getElementById('statusBar');
-  if (val === 'FRIEND50') {
-    hasDiscount50 = true; bar.style.display = 'block'; bar.innerText = '🎉 Скидка 50% на книги активна!'; closeModals(); render();
-  } else if (val === 'CLUB30') {
-    hasClubAccess = true; bar.style.display = 'block'; bar.innerText = '🔓 Закрытый клуб открыт на 30 дней!'; closeModals(); render();
-  } else if (val === 'ADMIN777') {
-    document.getElementById('adminPanel').style.display = 'block'; bar.style.display = 'block'; bar.innerText = '⚙️ Режим автора включен'; closeModals();
-  } else {
-    alert('Неверный код. Тестовые: FRIEND50, CLUB30, ADMIN777');
-  }
-}
+    function selectSection(id) {
+      const sec = state.sections.find(s => s.id === id);
+      if (sec && sec.locked && !hasSub()) { openModal('code-modal'); return; }
+      state.activeSection = id;
+      saveState();
+    }
 
-function addNewItem() {
-  const type = document.getElementById('newType').value;
-  const title = document.getElementById('newTitle').value.trim();
-  const desc = document.getElementById('newDesc').value.trim();
-  const price = Number(document.getElementById('newPrice').value) || 490;
-  const text = document.getElementById('newText').value.trim();
-  if (!title) return alert('Введите заголовок!');
-  items.unshift({
-    type: type, price: price, badge: 'НОВОЕ',
-    title: { ru: title, en: title, ko: title, tr: title },
-    desc: { ru: desc, en: desc, ko: desc, tr: desc },
-    text: text || 'Текст...'
-  });
-  document.getElementById('newTitle').value = '';
-  document.getElementById('newDesc').value = '';
-  document.getElementById('newText').value = '';
-  render();
-}
+    function addSection() {
+      const icon = document.getElementById('sec-icon').value || '✨';
+      const name = document.getElementById('sec-name').value.trim();
+      const locked = document.getElementById('sec-locked').value === 'true';
+      if (!name) return;
+      const id = 'sec_' + Date.now();
+      state.sections.push({ id, icon, locked, name: { ru: name, en: name, ko: name, tr: name } });
+      document.getElementById('sec-name').value = '';
+      saveState();
+    }
 
-render();
-</script>
-</body>
-</html>
+    function renameSection(id) {
+      const sec = state.sections.find(s => s.id === id);
+      const newName = prompt('Новое название раздела (' + state.lang.toUpperCase() + '):', sec.name[state.lang]);
+      if (newName && newName.trim()) { sec.name[state.lang] = newName.trim(); saveState(); }
+    }
+
+    function toggleLockSection(id) {
+      const sec = state.sections.find(s => s.id === id);
+      sec.locked = !sec.locked;
+      saveState();
+    }
+
+    function deleteSection(id) {
+      if (state.sections.length <= 1) return alert('Нельзя удалить последний раздел.');
+      state.sections = state.sections.filter(s => s.id !== id);
+      if (state.activeSection === id) state.activeSection = state.sections[0].id;
+      saveState();
+    }
+
+    function saveItem() {
+      const editId = document.getElementById('edit-item-id').value;
+      const data = {
+        id: editId ? Number(editId) : Date.now(),
+        section: document.getElementById('item-section').value,
+        type: document.getElementById('item-type').value,
+        lang: state.lang,
+        title: document.getElementById('item-title').value.trim(),
+        price: Number(document.getElementById('item-price').value) || 0,
+        link: document.getElementById('item-link').value.trim(),
+        desc: document.getElementById('item-desc').value.trim()
+      };
+      if (!data.title) return alert('Введите заголовок');
+      if (editId) {
+        const idx = state.items.findIndex(i => i.id === Number(editId));
+        state.items[idx] = data;
+      } else {
+        state.items.unshift(data);
+      }
+      document.getElementById('edit-item-id').value = '';
+      document.getElementById('item-title').value = '';
+      document.getElementById('item-price').value = '';
+      document.getElementById('item-link').value = '';
+      document.getElementById('item-desc').value = '';
+      document.getElementById('save-item-btn').textContent = '+ Добавить на сайт';
+      saveState();
+    }
+
+    function editItem(id) {
+      const item = state.items.find(i => i.id === id);
+      document.getElementById('edit-item-id').value = item.id;
+      document.getElementById('item-section').value = item.section;
+      document.getElementById('item-type').value = item.type;
+      document.getElementById('item-title').value = item.title;
+      document.getElementById('item-price').value = item.price || '';
+      document.getElementById('item-link').value = item.link || '';
+      document.getElementById('item-desc').value = item.desc || '';
+      document.getElementById('save-item-btn').textContent = '💾 Сохранить изменения';
+      switchAdminTab('content');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function deleteItem(id) { state.items = state.items.filter(i => i.id !== id); saveState(); }
+
+    function addPromo() {
+      const code = document.getElementById('promo-code').value.trim().toUpperCase();
+      const type = document.getElementById('promo-type').value;
+      const val = Number(document.getElementById('promo-val').value);
+      const note = document.getElementById('promo-note').value.trim();
+      if (!code || !val) return;
+      state.promos.push({ code, type, val, note });
+      document.getElementById('promo-code').value = '';
+      document.getElementById('promo-val').value = '';
+      document.getElementById('promo-note').value = '';
+      saveState();
+    }
+
+    function deletePromo(code) { state.promos = state.promos.filter(p => p.code !== code); saveState(); }
+
+    function render() {
+      const l = state.lang;
+      document.getElementById('admin-panel').classList.toggle('visible', state.isAdmin);
+      const badge = document.getElementById('status-badge');
+      badge.textContent = state.isAdmin ? '👑 Автор' : (hasSub() ? '🔓 Подписка активна' : (state.discount ? `🏷️ Скидка ${state.discount}%` : 'Гость'));
+
+      const nav = document.getElementById('nav-list');
+      const secSelect = document.getElementById('item-section');
+      const adminSecList = document.getElementById('admin-sections-list');
+      nav.innerHTML = ''; secSelect.innerHTML = ''; adminSecList.innerHTML = '';
+
+      state.sections.forEach(s => {
+        const sName = s.name[l] || s.name.ru;
+        const li = document.createElement('li');
+        li.className = 'nav-item' + (state.activeSection === s.id ? ' active' : '');
+        li.innerHTML = `<span>${s.icon} ${sName}</span><span>${s.locked ? '🔒' : ''}</span>`;
+        li.onclick = () => selectSection(s.id);
+        nav.appendChild(li);
+
+        secSelect.innerHTML += `<option value="${s.id}">${s.icon} ${sName}</option>`;
+        adminSecList.innerHTML += `
+          <div style="display:flex; justify-content:space-between; align-items:center; background:#fff; padding:6px 10px; border-radius:8px; border:1px solid #ddd;">
+            <span>${s.icon} <b>${sName}</b> (${s.locked ? '🔒 Закрыт' : '🔓 Открыт'})</span>
+            <div style="display:flex; gap:4px;">
+              <button class="btn btn-sm" onclick="renameSection('${s.id}')">✏️</button>
+              <button class="btn btn-sm" onclick="toggleLockSection('${s.id}')">${s.locked ? '🔓' : '🔒'}</button>
+              <button class="btn btn-sm btn-danger" onclick="deleteSection('${s.id}')">×</button>
+            </div>
+          </div>`;
+      });
+
+      const promoList = document.getElementById('admin-promos-list');
+      promoList.innerHTML = state.promos.map(p => `
+        <div style="display:flex; justify-content:space-between; background:#fff; padding:6px 10px; border-radius:8px; margin-bottom:4px; border:1px solid #ddd;">
+          <span><b>${p.code}</b> — ${p.type === 'sub' ? p.val + ' дн. подписки' : 'Скидка ' + p.val + '%'} (${p.note || ''})</span>
+          <button class="btn btn-sm btn-danger" onclick="deletePromo('${p.code}')">×</button>
+        </div>`).join('');
+
+      const curSec = state.sections.find(s => s.id === state.activeSection) || state.sections[0];
