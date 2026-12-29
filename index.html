@@ -1,198 +1,252 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" translate="no">
 <head>
 <meta charset="UTF-8">
+<meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nory Smit — Истории, книги и языки</title>
+<title>Nory Smit — Вкус инву</title>
+<link href="https://googleapis.com" rel="stylesheet">
 <style>
-:root { --bg: #faf7f2; --surface: #ffffff; --text: #2c2520; --muted: #7a6f66; --accent: #8c4a32; --accent-hover: #703925; --border: #e6dfd5; --badge: #f0e6d8; }
+:root { --bg: #fbf9f5; --surface: #ffffff; --purple: #4a1570; --pink: #f21378; --grey: #9ca3af; --text: #2b262d; --muted: #6e6873; --border: #e6dfd5; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
-body { font-family: Georgia, serif; background: var(--bg); color: var(--text); line-height: 1.6; }
-header { background: var(--surface); border-bottom: 1px solid var(--border); padding: 18px 24px; position: sticky; top: 0; z-index: 100; }
-.nav-wrap { max-width: 1040px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; }
-.logo { font-size: 24px; font-weight: bold; letter-spacing: 0.5px; color: var(--accent); }
-.controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-.lang-switch button { background: transparent; border: 1px solid var(--border); padding: 5px 10px; border-radius: 6px; cursor: pointer; font-family: sans-serif; font-size: 13px; color: var(--muted); }
-.lang-switch button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
-.code-btn { background: var(--text); color: #fff; border: none; padding: 7px 14px; border-radius: 6px; cursor: pointer; font-family: sans-serif; font-size: 13px; }
-.status-bar { background: var(--badge); text-align: center; padding: 8px 16px; font-family: sans-serif; font-size: 13px; display: none; }
-.hero { max-width: 800px; margin: 44px auto 28px; padding: 0 20px; text-align: center; }
-.hero h1 { font-size: 34px; margin-bottom: 12px; }
-.hero p { color: var(--muted); font-size: 17px; }
-.socials { margin-top: 16px; display: flex; justify-content: center; gap: 16px; font-family: sans-serif; font-size: 14px; }
-.socials a { color: var(--accent); text-decoration: none; font-weight: bold; }
-.tabs { max-width: 1040px; margin: 0 auto 28px; padding: 0 20px; display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
-.tab-btn { background: var(--surface); border: 1px solid var(--border); padding: 10px 18px; border-radius: 24px; cursor: pointer; font-family: sans-serif; font-size: 14px; color: var(--text); }
-.tab-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
-.container { max-width: 1040px; margin: 0 auto 60px; padding: 0 20px; }
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 22px; }
-.card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 22px; display: flex; flex-direction: column; justify-content: space-between; }
-.tag { display: inline-block; background: var(--badge); color: var(--accent); font-family: sans-serif; font-size: 11px; font-weight: bold; padding: 3px 9px; border-radius: 4px; margin-bottom: 10px; width: fit-content; }
-.card h3 { font-size: 20px; margin-bottom: 8px; }
-.card p { color: var(--muted); font-size: 15px; margin-bottom: 18px; }
-.price-box { font-family: sans-serif; margin-bottom: 12px; font-size: 18px; font-weight: bold; }
-.old-price { text-decoration: line-through; color: var(--muted); font-size: 14px; margin-right: 8px; }
-.btn-primary { background: var(--accent); color: #fff; border: none; padding: 10px 16px; border-radius: 8px; cursor: pointer; font-family: sans-serif; font-size: 14px; width: 100%; }
-.btn-primary:hover { background: var(--accent-hover); }
-.locked { opacity: 0.85; border-style: dashed; }
-.admin-panel { background: #fff8f0; border: 2px solid var(--accent); border-radius: 12px; padding: 24px; margin-bottom: 30px; display: none; font-family: sans-serif; }
-.admin-panel h2 { margin-bottom: 14px; color: var(--accent); }
-.admin-form { display: grid; gap: 12px; max-width: 500px; }
-.admin-form input, .admin-form select, .admin-form textarea { padding: 10px; border: 1px solid var(--border); border-radius: 6px; font-family: inherit; }
-.modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.5); display: none; align-items: center; justify-content: center; z-index: 200; padding: 20px; }
-.modal { background: var(--surface); max-width: 520px; width: 100%; padding: 28px; border-radius: 14px; position: relative; max-height: 85vh; overflow-y: auto; }
-.modal h3 { margin-bottom: 12px; }
-.modal input { width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 8px; margin: 12px 0; font-size: 16px; }
-.close-modal { position: absolute; top: 14px; right: 16px; background: none; border: none; font-size: 22px; cursor: pointer; color: var(--muted); }
-footer { text-align: center; padding: 30px 20px; border-top: 1px solid var(--border); color: var(--muted); font-family: sans-serif; font-size: 13px; }
+body { font-family: 'Nunito', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+.top-purple { background: var(--purple); color: #fff; padding: 22px 32px; }
+.header-inner { max-width: 1140px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+.brand-box { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+.author-name { font-family: 'Cormorant Garamond', serif; font-size: 48px; font-weight: 700; line-height: 1; color: #fff; }
+.brand-sub { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 24px; color: #f9a8d4; }
+.code-btn { background: rgba(255,255,255,0.14); color: #fff; border: 1px solid rgba(255,255,255,0.35); padding: 9px 18px; border-radius: 8px; cursor: pointer; font-family: inherit; font-size: 14px; font-weight: 600; }
+.code-btn:hover { background: var(--pink); border-color: var(--pink); }
+.stripe-pink { height: 6px; background: var(--pink); }
+.stripe-grey { height: 6px; background: var(--grey); }
+.status-bar { background: #fce7f3; color: var(--purple); text-align: center; padding: 8px 16px; font-size: 14px; font-weight: 700; display: none; }
+.workspace { max-width: 1140px; margin: 34px auto 60px; padding: 0 20px; display: flex; gap: 28px; align-items: flex-start; }
+.sidebar { width: 240px; flex-shrink: 0; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 6px; }
+.side-btn { text-align: left; background: transparent; border: none; padding: 11px 14px; border-radius: 9px; cursor: pointer; font-family: inherit; font-size: 15px; font-weight: 600; color: var(--text); }
+.side-btn:hover { background: #f5effa; color: var(--purple); }
+.side-btn.active { background: var(--purple); color: #fff; border-left: 4px solid var(--pink); }
+.socials { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border); display: flex; justify-content: space-around; font-size: 13px; }
+.socials a { color: var(--purple); text-decoration: none; font-weight: 700; }
+.folder-area { flex: 1; min-width: 0; }
+.folder-tabs { display: flex; gap: 6px; padding-left: 12px; position: relative; z-index: 2; }
+.f-tab { background: #ede6dc; border: 1px solid var(--border); border-bottom: none; padding: 9px 20px; border-radius: 12px 12px 0 0; cursor: pointer; font-family: inherit; font-size: 14px; font-weight: 700; color: var(--muted); }
+.f-tab.active { background: var(--surface); color: var(--purple); border-top: 3px solid var(--pink); padding-bottom: 11px; margin-bottom: -1px; }
+.folder-sheet { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 28px; min-height: 400px; }
+.section-head { font-family: 'Cormorant Garamond', serif; font-size: 32px; color: var(--purple); margin-bottom: 6px; }
+.section-sub { color: var(--muted); font-size: 15px; margin-bottom: 24px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
+.card { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 20px; display: flex; flex-direction: column; justify-content: space-between; }
+.tag { display: inline-block; background: #f3e8ff; color: var(--purple); font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 5px; margin-bottom: 10px; width: fit-content; }
+.tag.new { background: #fce7f3; color: var(--pink); }
+.card h3 { font-family: 'Cormorant Garamond', serif; font-size: 23px; margin-bottom: 8px; }
+.card p { color: var(--muted); font-size: 14px; margin-bottom: 16px; }
+.price-box { font-size: 18px; font-weight: 700; color: var(--purple); margin-bottom: 10px; }
+.old-price { text-decoration: line-through; color: var(--grey); font-size: 14px; margin-right: 8px; }
+.btn-primary { background: var(--purple); color: #fff; border: none; padding: 10px 16px; border-radius: 8px; cursor: pointer; font-family: inherit; font-size: 14px; font-weight: 600; width: 100%; }
+.btn-primary:hover { background: var(--pink); }
+.locked { border-style: dashed; border-color: var(--pink); }
+.admin-panel { background: #fdf4ff; border: 2px solid var(--pink); border-radius: 12px; padding: 20px; margin-bottom: 24px; display: none; }
+.admin-form { display: grid; gap: 10px; max-width: 500px; }
+.admin-form input, .admin-form select, .admin-form textarea { padding: 10px; border: 1px solid var(--border); border-radius: 8px; font-family: inherit; }
+.modal-bg { position: fixed; inset: 0; background: rgba(43,38,45,0.55); display: none; align-items: center; justify-content: center; z-index: 200; padding: 20px; }
+.modal { background: var(--surface); max-width: 520px; width: 100%; padding: 28px; border-radius: 16px; position: relative; border-top: 5px solid var(--purple); max-height: 85vh; overflow-y: auto; }
+.modal input { width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 8px; margin: 12px 0; font-size: 15px; }
+.close-modal { position: absolute; top: 14px; right: 16px; background: none; border: none; font-size: 24px; cursor: pointer; color: var(--muted); }
+@media (max-width: 760px) { .workspace { flex-direction: column; } .sidebar { width: 100%; flex-direction: row; flex-wrap: wrap; } }
 </style>
 </head>
-<body>
+<body class="notranslate">
 <div class="status-bar" id="statusBar"></div>
 <header>
-  <div class="nav-wrap">
-    <div class="logo">Nory Smit</div>
-    <div class="controls">
-      <div class="lang-switch">
-        <button class="active" onclick="setLang('ru', this)">RU</button>
-        <button onclick="setLang('en', this)">EN</button>
-        <button onclick="setLang('ko', this)">KO</button>
-        <button onclick="setLang('tr', this)">TR</button>
+  <div class="top-purple">
+    <div class="header-inner">
+      <div class="brand-box">
+        <div class="author-name">Nory Smit</div>
+        <div class="brand-sub">Вкус инву</div>
       </div>
       <button class="code-btn" onclick="openCodeModal()" id="btnEnterCode">🔑 Ввести код</button>
     </div>
   </div>
+  <div class="stripe-pink"></div>
+  <div class="stripe-grey"></div>
 </header>
-<section class="hero">
-  <h1 id="heroTitle">Истории, которые остаются внутри</h1>
-  <p id="heroSub">Авторские рассказы, книги на 4 языках и истории с методом вкрапления для тех, кто изучает иностранные языки.</p>
-  <div class="socials">
-    <a href="#" target="_blank">YouTube</a>
-    <a href="#" target="_blank">ВКонтакте</a>
-    <a href="#" target="_blank">Дзен</a>
-  </div>
-</section>
-<div class="tabs">
-  <button class="tab-btn active" onclick="setTab('free', this)" id="tabFree">Бесплатные рассказы</button>
-  <button class="tab-btn" onclick="setTab('books', this)" id="tabBooks">Книги</button>
-  <button class="tab-btn" onclick="setTab('club', this)" id="tabClub">Закрытый клуб</button>
-  <button class="tab-btn" onclick="setTab('mix', this)" id="tabMix">Метод вкрапления</button>
-</div>
-<div class="container">
-  <div class="admin-panel" id="adminPanel">
-    <h2>Панель автора (Nory Smit)</h2>
-    <p style="font-size: 13px; color: #666; margin-bottom: 14px;">Добавьте новую историю или книгу прямо здесь (демо-режим в браузере):</p>
-    <div class="admin-form">
-      <select id="newType">
-        <option value="free">Бесплатный рассказ</option>
-        <option value="books">Платная книга</option>
-        <option value="club">Закрытый рассказ (подписка)</option>
-        <option value="mix">Метод вкрапления (RU)</option>
-      </select>
-      <input type="text" id="newTitle" placeholder="Название истории или книги">
-      <input type="text" id="newDesc" placeholder="Краткое описание">
-      <input type="number" id="newPrice" placeholder="Цена в рублях (только для книг, например 490)">
-      <textarea id="newText" rows="4" placeholder="Полный текст рассказа..."></textarea>
-      <button class="btn-primary" onclick="addNewItem()">+ Опубликовать на сайте</button>
+
+<div class="workspace">
+  <aside class="sidebar">
+    <button class="side-btn active" onclick="setTab('news', this)" id="navNews">✨ Что новенького</button>
+    <button class="side-btn" onclick="setTab('about', this)" id="navAbout">🌸 Обо мне</button>
+    <button class="side-btn" onclick="setTab('free', this)" id="navFree">📖 Рассказы</button>
+    <button class="side-btn" onclick="setTab('audio', this)" id="navAudio">🎧 Аудиорассказы</button>
+    <button class="side-btn" onclick="setTab('books', this)" id="navBooks">📚 Книги</button>
+    <button class="side-btn" onclick="setTab('club', this)" id="navClub">🔒 Закрытый клуб</button>
+    <button class="side-btn" onclick="setTab('mix', this)" id="navMix">🌍 Метод вкрапления</button>
+    <div class="socials">
+      <a href="#" target="_blank">YouTube</a>
+      <a href="#" target="_blank">ВК</a>
+      <a href="#" target="_blank">Дзен</a>
     </div>
-  </div>
-  <div class="grid" id="contentGrid"></div>
+  </aside>
+
+  <main class="folder-area">
+    <div class="folder-tabs">
+      <button class="f-tab active" onclick="setLang('ru', this)">RU • Русский</button>
+      <button class="f-tab" onclick="setLang('en', this)">EN • English</button>
+      <button class="f-tab" onclick="setLang('ko', this)">KO • 한국어</button>
+      <button class="f-tab" onclick="setLang('tr', this)">TR • Türkçe</button>
+    </div>
+
+    <div class="folder-sheet">
+      <div class="admin-panel" id="adminPanel">
+        <h3>Панель автора (Nory Smit)</h3>
+        <div class="admin-form">
+          <select id="newType">
+            <option value="news">Что новенького</option>
+            <option value="free">Бесплатный рассказ</option>
+            <option value="audio">Аудиорассказ</option>
+            <option value="books">Платная книга</option>
+            <option value="club">Закрытый клуб</option>
+            <option value="mix">Метод вкрапления (RU)</option>
+          </select>
+          <input type="text" id="newTitle" placeholder="Заголовок">
+          <input type="text" id="newDesc" placeholder="Краткое описание">
+          <input type="number" id="newPrice" placeholder="Цена в рублях (для книг)">
+          <textarea id="newText" rows="4" placeholder="Полный текст..."></textarea>
+          <button class="btn-primary" onclick="addNewItem()">+ Добавить на сайт</button>
+        </div>
+      </div>
+
+      <h1 class="section-head" id="secTitle">Что новенького</h1>
+      <p class="section-sub" id="secSub">Свежие истории, анонсы книг и обновления проекта «Вкус инву».</p>
+      <div id="sheetBody"></div>
+    </div>
+  </main>
 </div>
-<footer>© 2026 Nory Smit. Все права защищены.</footer>
+
 <div class="modal-bg" id="codeModal">
   <div class="modal">
     <button class="close-modal" onclick="closeModals()">×</button>
-    <h3 id="modalCodeTitle">Ввести код доступа</h3>
-    <p style="font-size: 14px; color: var(--muted);" id="modalCodeDesc">Введите код подписки на 30 дней или промокод на скидку 50%.</p>
-    <input type="text" id="codeInput" placeholder="Например: CLUB30 или FRIEND50">
-    <button class="btn-primary" onclick="applyCode()" id="modalCodeBtn">Активировать</button>
+    <h3>Ввести код доступа</h3>
+    <p style="font-size:14px;color:var(--muted);">Введите код подписки (CLUB30), скидки 50% (FRIEND50) или код автора.</p>
+    <input type="text" id="codeInput" placeholder="Код...">
+    <button class="btn-primary" onclick="applyCode()">Активировать</button>
   </div>
 </div>
+
 <div class="modal-bg" id="readModal">
   <div class="modal">
     <button class="close-modal" onclick="closeModals()">×</button>
     <h3 id="readTitle"></h3>
-    <div id="readBody" style="margin-top: 14px; white-space: pre-line; font-size: 16px;"></div>
+    <div id="readBody" style="margin-top:14px;white-space:pre-line;font-size:16px;"></div>
   </div>
 </div>
 <script>
 let currentLang = 'ru';
-let currentTab = 'free';
+let currentTab = 'news';
 let hasClubAccess = false;
 let hasDiscount50 = false;
 
-const uiText = {
-  ru: { heroTitle: 'Истории, которые остаются внутри', heroSub: 'Авторские рассказы, книги на 4 языках и истории с методом вкрапления для тех, кто изучает иностранные языки.', btnCode: '🔑 Ввести код', tabFree: 'Бесплатные рассказы', tabBooks: 'Книги', tabClub: 'Закрытый клуб', tabMix: 'Метод вкрапления', readBtn: 'Читать рассказ', buyBtn: 'Купить книгу', passBtn: 'Оформить подписку на 30 дней', lockedTag: 'Только по подписке', mixNote: 'Раздел метода вкрапления пока доступен только на русском языке.' },
-  en: { heroTitle: 'Stories That Stay Inside', heroSub: 'Original short stories, books in 4 languages, and blended-language stories for learners.', btnCode: '🔑 Enter Code', tabFree: 'Free Stories', tabBooks: 'Books', tabClub: 'Private Club', tabMix: 'Blended Method', readBtn: 'Read Story', buyBtn: 'Buy Book', passBtn: 'Get 30-Day Pass', lockedTag: 'Subscribers Only', mixNote: 'Blended method stories are currently available in Russian only.' },
-  ko: { heroTitle: '마음속에 남는 이야기들', heroSub: '4개 국어로 만나는 오리지널 소설과 외국어 학습자를 위한 혼합 읽기 스토리.', btnCode: '🔑 코드 입력', tabFree: '무료 단편', tabBooks: '도서', tabClub: '비공개 클럽', tabMix: '혼합 학습법', readBtn: '이야기 읽기', buyBtn: '도서 구매', passBtn: '30일 구독권 구매', lockedTag: '구독자 전용', mixNote: '혼합 학습법 스토리는 현재 러시아어로만 제공됩니다.' },
-  tr: { heroTitle: 'İçinizde İz Bırakan Hikayeler', heroSub: '4 dilde özgün hikayeler, kitaplar ve dil öğrenenler için harmanlanmış okuma metinleri.', btnCode: '🔑 Kod Girin', tabFree: 'Ücretsiz Hikayeler', tabBooks: 'Kitaplar', tabClub: 'Özel Kulüp', tabMix: 'Harmanlanmış Yöntem', readBtn: 'Hikayeyi Oku', buyBtn: 'Kitabı Satın Al', passBtn: '30 Günlük Abonelik Al', lockedTag: 'Sadece Abonelere Özel', mixNote: 'Harmanlanmış yöntem hikayeleri şu anda yalnızca Rusça olarak mevcuttur.' }
-};
-
 let items = [
-  { type: 'free', title: { ru: 'Письмо из ночного поезда', en: 'Letter from the Night Train', ko: '야간 열차에서 온 편지', tr: 'Gece Treninden Mektup' }, desc: { ru: 'Тот самый рассказ с YouTube и Дзена о случайной встрече.', en: 'The story from YouTube about a chance encounter.', ko: '우연한 만남에 대한 유튜브 인기 단편.', tr: 'Tesadüfi bir karşılaşma hakkında YouTube hikayesi.' }, text: 'Здесь будет полный текст вашего бесплатного рассказа. Читатели смогут удобно читать его прямо с телефона или компьютера.' },
-  { type: 'books', price: 500, title: { ru: 'Когда гаснут фонари (Роман)', en: 'When the Streetlights Fade', ko: '가로등이 꺼질 때', tr: 'Sokak Lambaları Söndüğünde' }, desc: { ru: 'Полная книга в электронном формате (EPUB, PDF).', en: 'Full digital book edition (EPUB, PDF).', ko: '전자책 완결판 (EPUB, PDF).', tr: 'Tam dijital kitap sürümü (EPUB, PDF).' } },
-  { type: 'club', title: { ru: 'Секретная глава: За закрытой дверью', en: 'Secret Chapter: Behind Closed Doors', ko: '비밀 챕터: 닫힌 문 뒤에서', tr: 'Gizli Bölüm: Kapalı Kapılar Ardında' }, desc: { ru: 'Эксклюзивный рассказ для подписчиков закрытого клуба.', en: 'Exclusive story for Private Club members.', ko: '비공개 클럽 회원을 위한 독점 이야기.', tr: 'Özel Kulüp üyeleri için özel hikaye.' }, text: 'Поздравляем! Вы открыли закрытый рассказ по подписке. Здесь размещается эксклюзивный контент.' },
-  { type: 'mix', title: { ru: 'Утро в Сеуле (RU + KO вкрапления)', en: 'Утро в Сеуле (RU + KO)', ko: 'Утро в Сеуле (RU + KO)', tr: 'Утро в Сеуле (RU + KO)' }, desc: { ru: 'История на русском с плавным вкраплением корейских слов и фраз.', en: 'Russian story with Korean vocabulary immersion.', ko: '한국어 단어가 자연스럽게 섞인 러시아어 이야기.', tr: 'Korece kelimelerle harmanlanmış Rusça hikaye.' }, text: 'Она открыла окно и прошептала: «안녕 (привет), новый день». На столе уже остывал 커피 (кофе)...' }
+  { type: 'news', badge: 'НОВОЕ', title: { ru: 'Добро пожаловать в «Вкус инву»!', en: 'Welcome to Vkus Invu!', ko: '환영합니다!', tr: 'Hoş Geldiniz!' }, desc: { ru: 'Здесь собраны все мои рассказы, аудиоистории и книги на 4 языках.', en: 'All my stories, audio tales, and books in 4 languages.', ko: '4개 국어로 만나는 저의 모든 이야기와 도서입니다.', tr: '4 dilde tüm hikayelerim ve kitaplarım burada.' }, text: 'Следите за обновлениями! Новые рассказы выходят каждую неделю.' },
+  { type: 'free', title: { ru: 'Письмо из ночного поезда', en: 'Letter from the Night Train', ko: '야간 열차에서 온 편지', tr: 'Gece Treninden Mektup' }, desc: { ru: 'Трогательная история о случайной встрече.', en: 'A touching story about a chance encounter.', ko: '우연한 만남에 대한 감동적인 이야기.', tr: 'Tesadüfi bir karşılaşma hakkında dokunaklı bir hikaye.' }, text: 'Здесь будет полный текст вашего рассказа...' },
+  { type: 'audio', title: { ru: 'Аудиорассказ: Дождь за окном', en: 'Audio: Rain Outside', ko: '오디오북: 창밖의 비', tr: 'Sesli Hikaye: Penceredeki Yağmur' }, desc: { ru: 'Слушать озвучку с YouTube / Дзена.', en: 'Listen to the narrated story.', ko: '낭독 버전으로 감상하세요.', tr: 'Seslendirmeli hikayeyi dinleyin.' }, text: 'Сюда мы вставим плеер с вашим аудио или ссылку на выпуск.' },
+  { type: 'books', price: 500, title: { ru: 'Когда гаснут фонари (Роман)', en: 'When the Streetlights Fade', ko: '가로등이 꺼질 때', tr: 'Sokak Lambaları Söndüğünde' }, desc: { ru: 'Полная электронная книга (EPUB, PDF).', en: 'Full digital book edition.', ko: '전자책 완결판.', tr: 'Tam dijital kitap sürümü.' } },
+  { type: 'club', title: { ru: 'Закрытая глава: Тайна старого дома', en: 'Secret Chapter: Old House Mystery', ko: '비밀 챕터: 오래된 집의 비밀', tr: 'Gizli Bölüm: Eski Evin Sırrı' }, desc: { ru: 'Доступно только по подписке на 30 дней.', en: 'Available with a 30-day pass.', ko: '30일 구독권으로 열람 가능합니다.', tr: '30 günlük abonelik ile okunabilir.' }, text: 'Эксклюзивный текст для подписчиков закрытого клуба.' },
+  { type: 'mix', title: { ru: 'Утро в Сеуле (RU + KO)', en: 'Утро в Сеуле (RU + KO)', ko: 'Утро в Сеуле (RU + KO)', tr: 'Утро в Сеуле (RU + KO)' }, desc: { ru: 'Рассказ на русском с вкраплением корейских слов.', en: 'Russian story with Korean immersion.', ko: '한국어 단어가 섞인 러시아어 이야기.', tr: 'Korece kelimelerle harmanlanmış Rusça hikaye.' }, text: 'Она открыла окно и тихо сказала: «안녕 (привет), новый день»...' }
 ];
 
+const ui = {
+  ru: {
+    btnCode: '🔑 Ввести код',
+    nav: { news: '✨ Что новенького', about: '🌸 Обо мне', free: '📖 Рассказы', audio: '🎧 Аудиорассказы', books: '📚 Книги', club: '🔒 Закрытый клуб', mix: '🌍 Метод вкрапления' },
+    heads: { news: ['Что новенького', 'Свежие истории и анонсы проекта.'], about: ['Обо мне', 'Немного об авторе «Вкус инву».'], free: ['Бесплатные рассказы', 'Истории для чтения на сайте.'], audio: ['Аудиорассказы', 'Истории в озвучке.'], books: ['Книги', 'Полные произведения на 4 языках.'], club: ['Закрытый клуб', 'Рассказы по подписке на 30 дней.'], mix: ['Метод вкрапления', 'Истории для изучения языка (пока на русском).'] },
+    aboutText: 'Привет! Я Nory Smit. Пишу истории, которые согревают и помогают влюбиться в иностранные языки.',
+    readBtn: 'Открыть', buyBtn: 'Купить книгу', passBtn: 'Открыть по коду (30 дней)', locked: 'По подписке'
+  },
+  en: {
+    btnCode: '🔑 Enter Code',
+    nav: { news: '✨ What’s New', about: '🌸 About Me', free: '📖 Stories', audio: '🎧 Audio Stories', books: '📚 Books', club: '🔒 Private Club', mix: '🌍 Blended Method' },
+    heads: { news: ['What’s New', 'Latest stories and updates.'], about: ['About Me', 'About the author.'], free: ['Free Stories', 'Short stories to read online.'], audio: ['Audio Stories', 'Narrated tales.'], books: ['Books', 'Full books in 4 languages.'], club: ['Private Club', 'Exclusive 30-day pass stories.'], mix: ['Blended Method', 'Language stories (currently in Russian).'] },
+    aboutText: 'Hi! I am Nory Smit. I write stories that stay with you and inspire language learning.',
+    readBtn: 'Open', buyBtn: 'Buy Book', passBtn: 'Unlock with Code', locked: 'Members Only'
+  },
+  ko: {
+    btnCode: '🔑 코드 입력',
+    nav: { news: '✨ 새로운 소식', about: '🌸 작가 소개', free: '📖 무료 단편', audio: '🎧 오디오북', books: '📚 도서', club: '🔒 비공개 클럽', mix: '🌍 혼합 학습법' },
+    heads: { news: ['새로운 소식', '최신 이야기와 출간 소식.'], about: ['작가 소개', '작가 Nory Smit 소개.'], free: ['무료 단편', '바로 읽을 수 있는 이야기.'], audio: ['오디오북', '낭독 이야기.'], books: ['도서', '4개 국어 장편 소설.'], club: ['비공개 클럽', '30일 구독 전용 스토리.'], mix: ['혼합 학습법', '혼합 읽기 스토리 (러시아어 제공).'] },
+    aboutText: '안녕하세요! 작가 Nory Smit입니다. 마음을 울리는 이야기를 씁니다.',
+    readBtn: '읽기', buyBtn: '구매하기', passBtn: '코드로 열기', locked: '구독자 전용'
+  },
+  tr: {
+    btnCode: '🔑 Kod Girin',
+    nav: { news: '✨ Yenilikler', about: '🌸 Hakkımda', free: '📖 Hikayeler', audio: '🎧 Sesli Hikayeler', books: '📚 Kitaplar', club: '🔒 Özel Kulüp', mix: '🌍 Harmanlanmış Yöntem' },
+    heads: { news: ['Yenilikler', 'En yeni hikayeler ve duyurular.'], about: ['Hakkımda', 'Yazar Nory Smit hakkında.'], free: ['Ücretsiz Hikayeler', 'Sitede okuyabileceğiniz hikayeler.'], audio: ['Sesli Hikayeler', 'Seslendirilmiş hikayeler.'], books: ['Kitaplar', '4 dilde tam kitaplar.'], club: ['Özel Kulüp', '30 günlük abonelik hikayeleri.'], mix: ['Harmanlanmış Yöntem', 'Dil öğrenme hikayeleri (şu an Rusça).'] },
+    aboutText: 'Merhaba! Ben Nory Smit. Kalbinize dokunan hikayeler yazıyorum.',
+    readBtn: 'Oku', buyBtn: 'Satın Al', passBtn: 'Kod ile Aç', locked: 'Üyelere Özel'
+  }
+};
 function setLang(lang, btn) {
   currentLang = lang;
-  document.querySelectorAll('.lang-switch button').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.f-tab').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
-  const t = uiText[lang];
-  document.getElementById('heroTitle').innerText = t.heroTitle;
-  document.getElementById('heroSub').innerText = t.heroSub;
+  const t = ui[lang];
   document.getElementById('btnEnterCode').innerText = t.btnCode;
-  document.getElementById('tabFree').innerText = t.tabFree;
-  document.getElementById('tabBooks').innerText = t.tabBooks;
-  document.getElementById('tabClub').innerText = t.tabClub;
-  document.getElementById('tabMix').innerText = t.tabMix;
+  document.getElementById('navNews').innerText = t.nav.news;
+  document.getElementById('navAbout').innerText = t.nav.about;
+  document.getElementById('navFree').innerText = t.nav.free;
+  document.getElementById('navAudio').innerText = t.nav.audio;
+  document.getElementById('navBooks').innerText = t.nav.books;
+  document.getElementById('navClub').innerText = t.nav.club;
+  document.getElementById('navMix').innerText = t.nav.mix;
   render();
 }
 
 function setTab(tab, btn) {
   currentTab = tab;
-  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.side-btn').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
   render();
 }
 
 function render() {
-  const grid = document.getElementById('contentGrid');
-  const t = uiText[currentLang];
-  grid.innerHTML = '';
+  const t = ui[currentLang];
+  document.getElementById('secTitle').innerText = t.heads[currentTab][0];
+  document.getElementById('secSub').innerText = t.heads[currentTab][1];
+  const body = document.getElementById('sheetBody');
 
-  if (currentTab === 'mix' && currentLang !== 'ru') {
-    grid.innerHTML = '<p style="grid-column: 1/-1; text-align:center; color: var(--muted);">' + t.mixNote + '</p>';
+  if (currentTab === 'about') {
+    body.innerHTML = '<div class="card"><p style="font-size:16px;color:var(--text);margin:0;">' + t.aboutText + '</p></div>';
+    return;
   }
 
+  const grid = document.createElement('div');
+  grid.className = 'grid';
   const filtered = items.filter(i => i.type === currentTab);
+
   filtered.forEach((item, idx) => {
     const card = document.createElement('div');
     card.className = 'card';
 
-    if (item.type === 'free' || item.type === 'mix') {
-      const badgeText = item.type === 'mix' ? 'RU + LANG' : currentLang.toUpperCase();
-      card.innerHTML = '<div><span class="tag">' + badgeText + '</span><h3>' + item.title[currentLang] + '</h3><p>' + item.desc[currentLang] + '</p></div><button class="btn-primary" onclick="openStoryByIdx(\'' + item.type + '\',' + idx + ')">' + t.readBtn + '</button>';
-    } else if (item.type === 'books') {
+    if (item.type === 'books') {
       const finalPrice = hasDiscount50 ? Math.round(item.price * 0.5) : item.price;
       const priceHtml = hasDiscount50 ? '<span class="old-price">' + item.price + ' ₽</span>' + finalPrice + ' ₽ (-50%)' : item.price + ' ₽';
-      card.innerHTML = '<div><span class="tag">E-BOOK • ' + currentLang.toUpperCase() + '</span><h3>' + item.title[currentLang] + '</h3><p>' + item.desc[currentLang] + '</p></div><div><div class="price-box">' + priceHtml + '</div><button class="btn-primary" onclick="alert(\'Здесь откроется ссылка на оплату (' + finalPrice + ' ₽)\')">' + t.buyBtn + '</button></div>';
-    } else if (item.type === 'club') {
-      if (hasClubAccess) {
-        card.innerHTML = '<div><span class="tag">CLUB ACCESS ✓</span><h3>' + item.title[currentLang] + '</h3><p>' + item.desc[currentLang] + '</p></div><button class="btn-primary" onclick="openStoryByIdx(\'' + item.type + '\',' + idx + ')">' + t.readBtn + '</button>';
-      } else {
-        card.classList.add('locked');
-        card.innerHTML = '<div><span class="tag">🔒 ' + t.lockedTag + '</span><h3>' + item.title[currentLang] + '</h3><p>' + item.desc[currentLang] + '</p></div><button class="btn-primary" onclick="alert(\'Здесь откроется оплата подписки (Digiseller / Gumroad)\')">' + t.passBtn + '</button>';
-      }
+      card.innerHTML = '<div><span class="tag">' + currentLang.toUpperCase() + '</span><h3>' + item.title[currentLang] + '</h3><p>' + item.desc[currentLang] + '</p></div><div><div class="price-box">' + priceHtml + '</div><button class="btn-primary" onclick="alert(\'Оплата книги: ' + finalPrice + ' ₽\')">' + t.buyBtn + '</button></div>';
+    } else if (item.type === 'club' && !hasClubAccess) {
+      card.classList.add('locked');
+      card.innerHTML = '<div><span class="tag new">🔒 ' + t.locked + '</span><h3>' + item.title[currentLang] + '</h3><p>' + item.desc[currentLang] + '</p></div><button class="btn-primary" onclick="openCodeModal()">' + t.passBtn + '</button>';
+    } else {
+      const tagClass = item.badge ? 'tag new' : 'tag';
+      const tagText = item.badge || currentLang.toUpperCase();
+      card.innerHTML = '<div><span class="' + tagClass + '">' + tagText + '</span><h3>' + item.title[currentLang] + '</h3><p>' + item.desc[currentLang] + '</p></div><button class="btn-primary" onclick="openStory(\'' + item.type + '\',' + idx + ')">' + t.readBtn + '</button>';
     }
     grid.appendChild(card);
   });
+
+  body.innerHTML = '';
+  body.appendChild(grid);
 }
 
-function openStoryByIdx(type, idx) {
-  const filtered = items.filter(i => i.type === type);
-  const item = filtered[idx];
+function openStory(type, idx) {
+  const item = items.filter(i => i.type === type)[idx];
   if (!item) return;
   document.getElementById('readTitle').innerText = item.title[currentLang];
   document.getElementById('readBody').innerText = item.text;
@@ -206,24 +260,13 @@ function applyCode() {
   const val = document.getElementById('codeInput').value.trim().toUpperCase();
   const bar = document.getElementById('statusBar');
   if (val === 'FRIEND50') {
-    hasDiscount50 = true;
-    bar.style.display = 'block';
-    bar.innerText = '🎉 Активирована скидка 50% на все книги!';
-    closeModals();
-    render();
+    hasDiscount50 = true; bar.style.display = 'block'; bar.innerText = '🎉 Скидка 50% на книги активна!'; closeModals(); render();
   } else if (val === 'CLUB30') {
-    hasClubAccess = true;
-    bar.style.display = 'block';
-    bar.innerText = '🔓 Доступ в Закрытый клуб открыт на 30 дней!';
-    closeModals();
-    render();
+    hasClubAccess = true; bar.style.display = 'block'; bar.innerText = '🔓 Закрытый клуб открыт на 30 дней!'; closeModals(); render();
   } else if (val === 'ADMIN777') {
-    document.getElementById('adminPanel').style.display = 'block';
-    bar.style.display = 'block';
-    bar.innerText = '⚙️ Режим автора активирован';
-    closeModals();
+    document.getElementById('adminPanel').style.display = 'block'; bar.style.display = 'block'; bar.innerText = '⚙️ Режим автора включен'; closeModals();
   } else {
-    alert('Неверный код. Попробуйте тестовые: FRIEND50, CLUB30 или ADMIN777');
+    alert('Неверный код. Тестовые: FRIEND50, CLUB30, ADMIN777');
   }
 }
 
@@ -233,18 +276,16 @@ function addNewItem() {
   const desc = document.getElementById('newDesc').value.trim();
   const price = Number(document.getElementById('newPrice').value) || 490;
   const text = document.getElementById('newText').value.trim();
-  if (!title) return alert('Введите название!');
+  if (!title) return alert('Введите заголовок!');
   items.unshift({
-    type: type,
-    price: price,
+    type: type, price: price, badge: 'НОВОЕ',
     title: { ru: title, en: title, ko: title, tr: title },
     desc: { ru: desc, en: desc, ko: desc, tr: desc },
-    text: text || 'Текст рассказа...'
+    text: text || 'Текст...'
   });
   document.getElementById('newTitle').value = '';
   document.getElementById('newDesc').value = '';
   document.getElementById('newText').value = '';
-  alert('Опубликовано!');
   render();
 }
 
