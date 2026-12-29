@@ -197,7 +197,8 @@
     const SB_ID = 'nmowijogfckksotsgexe';
     const SB_URL = 'https://' + SB_ID + '.supabase.co';
     const SB_KEY = 'sb_publishable_IZVE02NJE-7sfWaG2_tYvQ_AyZ99WVm';
-    const SB_HEADERS = { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY, 'Content-Type': 'application/json', 'Prefer': 'resolution=merge-duplicates' };
+    const SB_HEADERS = { 'apikey': SB_KEY, 'Content-Type': 'application/json', 'Prefer': 'resolution=merge-duplicates' };
+
 
     let local = JSON.parse(localStorage.getItem('nory_user_v1')) || { lang:'ru', activeSection:'news', isAdmin:false, subUntil:0, discount:0 };
     let siteData = {
