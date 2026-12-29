@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="google" content="notranslate">
   <title>Nory Smit — Вкус инву</title>
-   <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="icon" type="image/png" href="favicon.png">
   <link href="https://googleapis.com" rel="stylesheet">
   <style>
     :root { --bg:#efe6d8; --purple:#4a1570; --pink:#f21378; --gray:#9ca3af; --card:#faf6ef; --text:#23172b; --muted:#6b5e73; }
@@ -19,6 +19,10 @@
     .brand-sub { font-family:'Cormorant Garamond',serif; font-size:1.35rem; font-style:italic; color:#e9d5ff; margin-top:4px; }
     .code-btn { background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.35); color:#fff; padding:10px 18px; border-radius:99px; cursor:pointer; font-weight:500; font-size:.9rem; }
     .code-btn:hover { background:var(--pink); border-color:var(--pink); }
+    .magic-badge { font-size:.82rem; background:rgba(255,255,255,.15); padding:6px 14px; border-radius:99px; cursor:pointer; user-select:none; transition:.2s; }
+    .magic-badge:hover { background:rgba(255,255,255,.28); transform:scale(1.04); }
+    .magic-particle { position:fixed; pointer-events:none; z-index:9999; animation:fallOut 2.2s cubic-bezier(.25,.8,.25,1) forwards; }
+    @keyframes fallOut { 0% { opacity:1; transform:translate(0,0) scale(.6) rotate(0deg); } 100% { opacity:0; transform:translate(var(--dx), 190px) scale(1.15) rotate(240deg); } }
     .lang-tabs { display:flex; justify-content:flex-end; gap:6px; padding:0 5%; margin-top:-14px; position:relative; z-index:10; }
     .lang-tab { background:#dfd3c0; border:1px solid #cbbba2; border-bottom:none; padding:7px 16px; border-radius:10px 10px 0 0; cursor:pointer; font-weight:600; font-size:.85rem; color:var(--muted); }
     .lang-tab.active { background:var(--card); color:var(--purple); padding-top:10px; }
@@ -61,7 +65,7 @@
     <header class="header-main">
       <div><div class="brand-title">Nory Smit</div><div class="brand-sub">Вкус инву</div></div>
       <div style="display:flex;gap:10px;align-items:center;">
-        <span id="status-badge" style="font-size:.82rem;background:rgba(255,255,255,.15);padding:5px 12px;border-radius:99px;"></span>
+        <span id="status-badge" class="magic-badge" onclick="spawnMagic(event)" title="Нажми ✨"></span>
         <button class="code-btn" onclick="openModal('code-modal')">🔑 Ввести код</button>
       </div>
     </header>
@@ -92,8 +96,9 @@
         </div>
         <div class="admin-tabs">
           <button class="btn btn-sm" onclick="switchAdminTab('content')">+ Контент</button>
-          <button class="btn btn-sm" onclick="switchAdminTab('sections')">📂 Разделы меню</button>
-          <button class="btn btn-sm btn-pink" onclick="switchAdminTab('promos')">🎁 Подарки и скидки</button>
+          <button class="btn btn-sm" onclick="switchAdminTab('sections')">📂 Разделы</button>
+          <button class="btn btn-sm btn-pink" onclick="switchAdminTab('promos')">🎁 Коды и акции</button>
+          <button class="btn btn-sm" style="background:#7e22ce;" onclick="switchAdminTab('magic')">✨ Праздник</button>
         </div>
         <div id="admin-tab-content">
           <div class="admin-grid">
@@ -126,17 +131,37 @@
         </div>
 
         <div id="admin-tab-promos" style="display:none;">
+          <div style="background:#fff;padding:12px;border-radius:8px;border:1px solid #ddd;margin-bottom:12px;">
+            <b style="font-size:.9rem;color:var(--purple);">⚡ Автогенератор одноразовых кодов для оплаты (Продамус / Digiseller):</b>
+            <div class="admin-grid" style="margin-top:8px;">
+              <input type="number" id="gen-count" value="20" placeholder="Сколько штук (напр. 20)">
+              <select id="gen-type">
+                <option value="sub">Подписка на 30 дней</option>
+                <option value="discount">Скидка 50% на книги</option>
+              </select>
+              <button class="btn btn-pink" onclick="generateBatch()">🎲 Сгенерировать пачку</button>
+            </div>
+            <textarea id="gen-output" rows="3" readonly placeholder="Здесь появится список кодов для копирования в платёжный сервис..." style="font-size:.82rem;background:#faf6ef;"></textarea>
+          </div>
           <div class="admin-grid">
-            <input type="text" id="promo-code" placeholder="Код (напр. GIFT2027)">
+            <input type="text" id="promo-code" placeholder="Свой код (напр. GIFT2027)">
             <select id="promo-type">
               <option value="discount">Скидка на книги (%)</option>
               <option value="sub">Подписка на 30 дней</option>
             </select>
             <input type="number" id="promo-val" placeholder="Скидка % или дни (30)">
-            <input type="text" id="promo-note" placeholder="Для кого / акция">
+            <input type="text" id="promo-note" placeholder="Заметка">
           </div>
-          <button class="btn btn-pink" onclick="addPromo()">+ Создать код / акцию</button>
-          <div id="admin-promos-list" style="margin-top:14px;font-size:.88rem;"></div>
+          <button class="btn" onclick="addPromo()">+ Добавить одиночный код</button>
+          <div id="admin-promos-list" style="margin-top:12px;font-size:.85rem;"></div>
+        </div>
+
+        <div id="admin-tab-magic" style="display:none;">
+          <p style="font-size:.88rem;color:var(--muted);margin-bottom:8px;">Вставь прямую ссылку на PNG-картинку или GIF без фона (реалистичные лепестки, блёстки, снежинки), которые будут вылетать при нажатии на «Гость»:</p>
+          <div class="admin-grid">
+            <input type="url" id="magic-img-url" placeholder="https://... (оставь пустым для золотых искр)">
+            <button class="btn" style="background:#7e22ce;" onclick="saveMagic()">💾 Сохранить эффект</button>
+          </div>
         </div>
       </div>
 
@@ -149,7 +174,7 @@
     <div class="modal">
       <button class="modal-close" onclick="closeModal('code-modal')">×</button>
       <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.7rem;color:var(--purple);margin-bottom:8px;">🔑 Доступ и промокоды</h3>
-      <p style="font-size:.9rem;color:var(--muted);margin-bottom:14px;">Введите код подписки (<b>CLUB30</b>), скидки (<b>FRIEND50</b>) или код автора.</p>
+      <p style="font-size:.9rem;color:var(--muted);margin-bottom:14px;">Введите код подписки, скидки (<b>FRIEND50</b>) или код автора.</p>
       <input type="text" id="code-input" placeholder="Введите код..." style="margin-bottom:12px;">
       <button class="btn" style="width:100%;" onclick="activateCode()">Активировать</button>
       <div style="margin-top:16px;padding-top:12px;border-top:1px solid #e2d6c3;font-size:.85rem;color:var(--muted);">
@@ -159,11 +184,11 @@
   </div>
   <script>
     const MASTER_CODE = 'ADMIN777';
-    let state = JSON.parse(localStorage.getItem('nory_site_v2')) || {
-      lang:'ru', activeSection:'news', isAdmin:false, subUntil:0, discount:0,
+    let state = JSON.parse(localStorage.getItem('nory_site_v3')) || {
+      lang:'ru', activeSection:'news', isAdmin:false, subUntil:0, discount:0, magicImg:'',
       promos:[
-        {code:'CLUB30',type:'sub',val:30,note:'Подписка на 30 дней'},
-        {code:'FRIEND50',type:'discount',val:50,note:'Скидка 50% для своих'}
+        {code:'CLUB30',type:'sub',val:30,oneTime:false,note:'Тестовая подписка 30 дн.'},
+        {code:'FRIEND50',type:'discount',val:50,oneTime:false,note:'Скидка 50% для своих'}
       ],
       sections:[
         {id:'news',icon:'✨',locked:false,name:{ru:'Что новенького',en:"What's New",ko:'새 소식',tr:'Yenilikler'}},
@@ -179,7 +204,7 @@
       ]
     };
 
-    function saveState(){ localStorage.setItem('nory_site_v2', JSON.stringify(state)); render(); }
+    function saveState(){ localStorage.setItem('nory_site_v3', JSON.stringify(state)); render(); }
     function hasSub(){ return state.isAdmin || Date.now() < state.subUntil; }
     function setLang(l){ state.lang=l; document.querySelectorAll('.lang-tab').forEach(b=>b.classList.toggle('active',b.dataset.lang===l)); saveState(); }
     function openModal(id){ document.getElementById(id).classList.add('open'); }
@@ -190,15 +215,50 @@
       if(!val) return;
       if(val === MASTER_CODE){ state.isAdmin = true; alert('Панель автора включена!'); }
       else {
-        const f = state.promos.find(p => p.code.toUpperCase() === val);
-        if(!f) return alert('Код не найден.');
+        const idx = state.promos.findIndex(p => p.code.toUpperCase() === val);
+        if(idx === -1) return alert('Код не найден или уже использован.');
+        const f = state.promos[idx];
         if(f.type==='sub'){ state.subUntil = Date.now() + f.val*86400000; alert(`Подписка активирована на ${f.val} дн.!`); }
         else { state.discount = f.val; alert(`Скидка ${f.val}% активирована!`); }
+        if(f.oneTime) state.promos.splice(idx, 1);
       }
       document.getElementById('code-input').value=''; closeModal('code-modal'); saveState();
     }
+
+    function generateBatch(){
+      const count = Math.min(Math.max(Number(document.getElementById('gen-count').value)||10, 1), 200);
+      const type = document.getElementById('gen-type').value;
+      const val = type === 'sub' ? 30 : 50;
+      const note = type === 'sub' ? 'Авто-подписка 30 дн.' : 'Авто-скидка 50%';
+      const created = [];
+      for(let i=0; i<count; i++){
+        const code = 'INVU-' + Math.random().toString(36).substring(2, 7).toUpperCase();
+        state.promos.push({code, type, val, oneTime:true, note});
+        created.push(code);
+      }
+      document.getElementById('gen-output').value = created.join('\n');
+      saveState();
+    }
+    function saveMagic(){ state.magicImg = document.getElementById('magic-img-url').value.trim(); alert('Эффект сохранён! Нажми на «Автор» или «Гость» в шапке.'); saveState(); }
+    function spawnMagic(e){
+      for(let i=0; i<16; i++){
+        const el = document.createElement('div');
+        el.className = 'magic-particle';
+        if(state.magicImg){
+          el.innerHTML = `<img src="${state.magicImg}" style="width:${18+Math.random()*16}px;height:auto;">`;
+        } else {
+          el.style.cssText = `width:8px;height:8px;border-radius:50%;background:radial-gradient(circle,#fff,#f9a8d4,#f21378);box-shadow:0 0 8px #f21378;`;
+        }
+        el.style.left = (e.clientX + (Math.random()*40 - 20)) + 'px';
+        el.style.top = (e.clientY + (Math.random()*20 - 10)) + 'px';
+        el.style.setProperty('--dx', (Math.random()*200 - 100) + 'px');
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 2200);
+      }
+    }
+
     function logoutAdmin(){ state.isAdmin=false; saveState(); }
-    function switchAdminTab(tab){ ['content','sections','promos'].forEach(t=>document.getElementById('admin-tab-'+t).style.display=t===tab?'block':'none'); }
+    function switchAdminTab(tab){ ['content','sections','promos','magic'].forEach(t=>document.getElementById('admin-tab-'+t).style.display=t===tab?'block':'none'); }
     function selectSection(id){
       const sec = state.sections.find(s=>s.id===id);
       if(sec && sec.locked && !hasSub()){ openModal('code-modal'); return; }
@@ -221,67 +281,3 @@
       if(state.activeSection===id) state.activeSection=state.sections[0].id;
       saveState();
     }
-    function saveItem(){
-      const editId=document.getElementById('edit-item-id').value;
-      const data={
-        id:editId?Number(editId):Date.now(), section:document.getElementById('item-section').value,
-        type:document.getElementById('item-type').value, lang:state.lang,
-        title:document.getElementById('item-title').value.trim(), price:Number(document.getElementById('item-price').value)||0,
-        link:document.getElementById('item-link').value.trim(), desc:document.getElementById('item-desc').value.trim()
-      };
-      if(!data.title) return alert('Введите заголовок');
-      if(editId) state.items[state.items.findIndex(i=>i.id===Number(editId))]=data;
-      else state.items.unshift(data);
-      ['edit-item-id','item-title','item-price','item-link','item-desc'].forEach(i=>document.getElementById(i).value='');
-      document.getElementById('save-item-btn').textContent='+ Добавить на сайт'; saveState();
-    }
-    function editItem(id){
-      const i=state.items.find(x=>x.id===id);
-      document.getElementById('edit-item-id').value=i.id; document.getElementById('item-section').value=i.section;
-      document.getElementById('item-type').value=i.type; document.getElementById('item-title').value=i.title;
-      document.getElementById('item-price').value=i.price||''; document.getElementById('item-link').value=i.link||'';
-      document.getElementById('item-desc').value=i.desc||''; document.getElementById('save-item-btn').textContent='💾 Сохранить';
-      switchAdminTab('content'); window.scrollTo({top:0,behavior:'smooth'});
-    }
-    function deleteItem(id){ state.items=state.items.filter(i=>i.id!==id); saveState(); }
-    function addPromo(){
-      const code=document.getElementById('promo-code').value.trim().toUpperCase(), type=document.getElementById('promo-type').value;
-      const val=Number(document.getElementById('promo-val').value), note=document.getElementById('promo-note').value.trim();
-      if(!code||!val) return;
-      state.promos.push({code,type,val,note});
-      ['promo-code','promo-val','promo-note'].forEach(i=>document.getElementById(i).value=''); saveState();
-    }
-    function deletePromo(code){ state.promos=state.promos.filter(p=>p.code!==code); saveState(); }
-
-    function render(){
-      const l=state.lang;
-      document.getElementById('admin-panel').classList.toggle('visible',state.isAdmin);
-      document.getElementById('status-badge').textContent=state.isAdmin?'👑 Автор':(hasSub()?'🔓 Подписка':(state.discount?`🏷️ -${state.discount}%`:'Гость'));
-      const nav=document.getElementById('nav-list'), secSel=document.getElementById('item-section'), admSec=document.getElementById('admin-sections-list');
-      nav.innerHTML=''; secSel.innerHTML=''; admSec.innerHTML='';
-
-      state.sections.forEach(s=>{
-        const sName=s.name[l]||s.name.ru;
-        const li=document.createElement('li');
-        li.className='nav-item'+(state.activeSection===s.id?' active':'');
-        li.innerHTML=`<span>${s.icon} ${sName}</span><span>${s.locked?'🔒':''}</span>`;
-        li.onclick=()=>selectSection(s.id); nav.appendChild(li);
-        secSel.innerHTML+=`<option value="${s.id}">${s.icon} ${sName}</option>`;
-        admSec.innerHTML+=`<div style="display:flex;justify-content:space-between;align-items:center;background:#fff;padding:6px 10px;border-radius:8px;border:1px solid #ddd;"><span>${s.icon} <b>${sName}</b> (${s.locked?'🔒':'🔓'})</span><div style="display:flex;gap:4px;"><button class="btn btn-sm" onclick="renameSection('${s.id}')">✏️</button><button class="btn btn-sm" onclick="toggleLockSection('${s.id}')">${s.locked?'🔓':'🔒'}</button><button class="btn btn-sm btn-danger" onclick="deleteSection('${s.id}')">×</button></div></div>`;
-      });
-      document.getElementById('admin-promos-list').innerHTML=state.promos.map(p=>`<div style="display:flex;justify-content:space-between;background:#fff;padding:6px 10px;border-radius:8px;margin-bottom:4px;border:1px solid #ddd;"><span><b>${p.code}</b> — ${p.type==='sub'?p.val+' дн.':'-'+p.val+'%'} (${p.note||''})</span><button class="btn btn-sm btn-danger" onclick="deletePromo('${p.code}')">×</button></div>`).join('');
-      const curSec=state.sections.find(s=>s.id===state.activeSection)||state.sections[0];
-      document.getElementById('current-section-title').textContent=`${curSec.icon} ${curSec.name[l]||curSec.name.ru}`;
-      const grid=document.getElementById('cards-grid'), filtered=state.items.filter(i=>i.section===curSec.id&&(i.lang===l||!i.lang));
-      grid.innerHTML=filtered.length?'':'<p style="color:var(--muted)">В этом разделе пока пусто.</p>';
-      filtered.forEach(item=>{
-        let priceHtml='';
-        if(item.type==='book'&&item.price>0){ const fp=state.discount?Math.round(item.price*(1-state.discount/100)):item.price; priceHtml=`<div class="price-box">${state.discount?`<span class="old-price">${item.price} ₽</span>`:''}${fp} ₽</div>`; }
-        const btnText=item.type==='book'?'Купить / Скачать':(item.type==='audio'?'🎧 Слушать':'Читать'), tagText=item.type==='book'?'📚 Книга':(item.type==='audio'?'🎧 Аудио':'📖 История');
-        grid.innerHTML+=`<div class="card"><div><div class="card-tag">${tagText}</div><h3>${item.title}</h3><p>${item.desc}</p></div><div>${priceHtml}<div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;">${item.link?`<a href="${item.link}" target="_blank" class="btn btn-pink">${btnText}</a>`:''}${state.isAdmin?`<button class="btn btn-sm" onclick="editItem(${item.id})">✏️</button><button class="btn btn-sm btn-danger" onclick="deleteItem(${item.id})">🗑️</button>`:''}</div></div></div>`;
-      });
-    }
-    render();
-  </script>
-</body>
-</html>
