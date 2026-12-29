@@ -1,0 +1,16 @@
+name: Keep Supabase Alive
+on:
+  schedule:
+    - cron: '0 12 */4 * *'
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Supabase
+        run: |
+          curl -f -s -o /dev/null \
+            -H "apikey: sb_publishable_IZVE02NJE-7sfWaG2_tYvQ_AyZ99WVm" \
+                       "https://supabase.co"
+
