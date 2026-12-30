@@ -254,7 +254,9 @@
           if(rows && rows[0] && rows[0].data){
             siteData = { ...siteData, ...rows[0].data };
 
-                      if(local.activePromo && !siteData.promos.some(p=>p.code===local.activePromo.code)){
+               const expired = local.activePromo && local.activePromo.endMs && Date.now() > local.activePromo.endMs;
+            if(local.activePromo && (expired || !siteData.promos.some(p=>p.code===local.activePromo.code))){
+
 
               local.discount=0; local.subUntil=0; local.secAccess={}; local.activePromo=null; saveLocal();
             }
@@ -297,7 +299,7 @@
         if(f.oneTime){ local.activePromo = null; saveLocal(); siteData.promos.splice(idx, 1); await saveCloud(); }
       }
 
-      }
+
       document.getElementById('code-input').value=''; closeModal('code-modal');
     }
 
@@ -387,14 +389,16 @@
       switchAdminTab('content'); window.scrollTo({top:0,behavior:'smooth'});
     }
     function deleteItem(id){ siteData.items=siteData.items.filter(i=>i.id!==id); saveCloud(); }
-       function addPromo(){
+         function addPromo(){
       const code=document.getElementById('promo-code').value.trim().toUpperCase(), type=document.getElementById('promo-type').value;
       const val=Number(document.getElementById('promo-val').value), secId=document.getElementById('promo-sec').value;
       const note=document.getElementById('promo-note').value.trim();
+      const start=document.getElementById('promo-start').value, end=document.getElementById('promo-end').value;
       if(!code||!val) return;
-      siteData.promos.push({code,type,val,secId,oneTime:false,note});
-      ['promo-code','promo-val','promo-note'].forEach(i=>document.getElementById(i).value=''); saveCloud();
+      siteData.promos.push({code,type,val,secId,oneTime:false,note,start,end});
+      ['promo-code','promo-val','promo-note','promo-start','promo-end'].forEach(i=>document.getElementById(i).value=''); saveCloud();
     }
+
 
     function deletePromo(code){ siteData.promos=siteData.promos.filter(p=>p.code!==code); saveCloud(); }
 
