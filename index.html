@@ -149,20 +149,26 @@
               <button class="btn btn-pink" onclick="generateBatch()">🎲 Сгенерировать пачку</button>
               <textarea id="gen-output" rows="3" readonly placeholder="Список кодов для копирования..." style="font-size:.82rem;margin-top:8px;"></textarea>
             </div>
-            <div class="admin-grid">
+                       <div class="admin-grid">
               <input type="text" id="promo-code" placeholder="Свой код (например: PRAZDNIK)">
-              <select id="promo-type" onchange="togglePromoSec('promo')">
+              <div style="display:flex;gap:10px;align-items:center;background:#fff;padding:6px 10px;border-radius:8px;border:1px solid #ccc;font-size:.85rem;">
+                <b>Языки:</b>
+                <label><input type="checkbox" class="promo-lang-cb" value="ru" checked> RU</label>
+                <label><input type="checkbox" class="promo-lang-cb" value="en" checked> EN</label>
+                <label><input type="checkbox" class="promo-lang-cb" value="ko" checked> KO</label>
+                <label><input type="checkbox" class="promo-lang-cb" value="tr" checked> TR</label>
+              </div>
+              <select id="promo-type">
                 <option value="discount">Скидка на книги (%)</option>
-                <option value="sub">Все закрытые разделы (дни)</option>
-                <option value="sec">Только 1 раздел (дни)</option>
+                <option value="sub">Открыть разделы (дни)</option>
               </select>
-              <select id="promo-sec" style="display:none;"></select>
+              <select id="promo-sec"></select>
               <input type="number" id="promo-val" placeholder="Сколько дней или %">
-            
-                            <input type="text" id="promo-note" placeholder="Заметка для себя">
+              <input type="text" id="promo-note" placeholder="Заметка для себя">
               <label style="font-size:.8rem;color:var(--muted);">Старт (местное время): <input type="datetime-local" id="promo-start"></label>
               <label style="font-size:.8rem;color:var(--muted);">Конец (местное время): <input type="datetime-local" id="promo-end"></label>
             </div>
+
 
             <button class="btn" onclick="addPromo()">+ Добавить одиночный код</button>
             <div id="admin-promos-list" style="margin-top:12px;font-size:.85rem;"></div>
@@ -289,11 +295,15 @@
         const endMs = f.end ? new Date(f.end).getTime() : 0;
         if(startMs && now < startMs) return alert('Акция по этому коду ещё не началась!');
         if(endMs && now > endMs) return alert('Срок действия этого промокода уже закончился.');
-        local.activePromo = { code: f.code, oneTime: !!f.oneTime, endMs };
+               if(Array.isArray(f.langs) && !f.langs.includes(local.lang)) return alert('Этот код не действует для выбранного языка сайта!');
+        local.activePromo = { code: f.code, oneTime: !!f.oneTime, endMs, secId: f.secId || 'all', langs: f.langs || ['ru','en','ko','tr'] };
         const until = endMs ? Math.min(now + f.val*86400000, endMs) : (now + f.val*86400000);
-        if(f.type==='sub'){ local.subUntil = until; alert(`Подписка на всё активирована!`); }
-        else if(f.type==='sec'){ local.secAccess = local.secAccess||{}; local.secAccess[f.secId] = until; alert(`Доступ к разделу открыт!`); }
-        else { local.discount = f.val; alert(`Скидка ${f.val}% активирована!`); }
+        if(f.type==='sub'){
+          if(!f.secId || f.secId==='all') local.subUntil = until;
+          else { local.secAccess = local.secAccess||{}; local.secAccess[f.secId] = until; }
+          alert(`Доступ открыт!`);
+        } else { local.discount = f.val; alert(`Скидка ${f.val}% активирована!`); }
+
         saveLocal();
         if(f.oneTime){ local.activePromo = null; saveLocal(); siteData.promos.splice(idx, 1); await saveCloud(); }
       }
@@ -388,15 +398,17 @@
       switchAdminTab('content'); window.scrollTo({top:0,behavior:'smooth'});
     }
     function deleteItem(id){ siteData.items=siteData.items.filter(i=>i.id!==id); saveCloud(); }
-         function addPromo(){
+           function addPromo(){
       const code=document.getElementById('promo-code').value.trim().toUpperCase(), type=document.getElementById('promo-type').value;
       const val=Number(document.getElementById('promo-val').value), secId=document.getElementById('promo-sec').value;
+      const langs=[...document.querySelectorAll('.promo-lang-cb:checked')].map(c=>c.value);
       const note=document.getElementById('promo-note').value.trim();
       const start=document.getElementById('promo-start').value, end=document.getElementById('promo-end').value;
-      if(!code||!val) return;
-      siteData.promos.push({code,type,val,secId,oneTime:false,note,start,end});
+      if(!code||!val||!langs.length) return alert('Укажите код, число и хотя бы один язык');
+      siteData.promos.push({code,type,val,secId,langs,oneTime:false,note,start,end});
       ['promo-code','promo-val','promo-note','promo-start','promo-end'].forEach(i=>document.getElementById(i).value=''); saveCloud();
     }
+
 
 
     function deletePromo(code){ siteData.promos=siteData.promos.filter(p=>p.code!==code); saveCloud(); }
@@ -419,7 +431,7 @@
       const nav=document.getElementById('nav-list'), secSel=document.getElementById('item-section'), admSec=document.getElementById('admin-sections-list');
       nav.innerHTML=''; secSel.innerHTML=''; admSec.innerHTML='';
             const genSec=document.getElementById('gen-sec'), promoSec=document.getElementById('promo-sec');
-      genSec.innerHTML=''; promoSec.innerHTML='';
+           genSec.innerHTML=''; promoSec.innerHTML='<option value="all">📂 Все разделы</option>';
 
 
       siteData.sections.forEach(s=>{
@@ -441,7 +453,9 @@
       grid.innerHTML=filtered.length?'':'<p style="color:var(--muted)">В этом разделе пока пусто.</p>';
       filtered.forEach(item=>{
         let priceHtml='';
-        if(item.type==='book'&&item.price>0){ const fp=local.discount?Math.round(item.price*(1-local.discount/100)):item.price; priceHtml=`<div class="price-box">${local.discount?`<span class="old-price">${item.price} ₽</span>`:''}${fp} ₽</div>`; }
+                const ap = local.activePromo, okLang = !ap || !Array.isArray(ap.langs) || ap.langs.includes(l), okSec = !ap || !ap.secId || ap.secId==='all' || ap.secId===item.section;
+        const disc = (local.discount && okLang && okSec) ? local.discount : 0, fp = disc ? Math.round(item.price*(1-disc/100)) : item.price, priceHtml = (item.type==='book' && item.price>0) ? (disc ? `<div class="price"><s>${item.price} ₽</s> <b>${fp} ₽</b></div>` : `<div class="price"><b>${item.price} ₽</b></div>`) : '';
+
         const btnText=item.type==='book'?'Купить / Скачать':(item.type==='audio'?'🎧 Слушать':'Читать'), tagText=item.type==='book'?'📚 Книга':(item.type==='audio'?'🎧 Аудио':'📖 История');
         grid.innerHTML+=`<div class="card"><div><div class="card-tag">${tagText}</div><h3>${item.title}</h3><p>${item.desc}</p></div><div>${priceHtml}<div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;">${item.link?`<a href="${item.link}" target="_blank" class="btn btn-pink">${btnText}</a>`:''}${local.isAdmin?`<button class="btn btn-sm" onclick="editItem(${item.id})">✏️</button><button class="btn btn-sm btn-danger" onclick="deleteItem(${item.id})">🗑️</button>`:''}</div></div></div>`;
       });
