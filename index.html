@@ -134,29 +134,35 @@
         </div>
 
         <div id="admin-tab-promos" style="display:none;">
-          <div style="background:#fff;padding:12px;border-radius:8px;border:1px solid #ddd;margin-bottom:12px;">
-            <b style="font-size:.9rem;color:var(--purple);">⚡ Автогенератор одноразовых кодов для оплаты:</b>
-            <div class="admin-grid" style="margin-top:8px;">
-              <input type="number" id="gen-count" value="20" placeholder="Сколько штук">
-              <select id="gen-type">
-                <option value="sub">Подписка на 30 дней</option>
-                <option value="discount">Скидка 50% на книги</option>
-              </select>
+                     <div style="background:#fff;padding:12px;border-radius:8px;border:1px solid #ddd;margin-bottom:12px;">
+              <b style="font-size:.9rem;color:var(--purple);">⚡ Автогенератор одноразовых кодов:</b>
+              <div class="admin-grid" style="margin-top:8px;">
+                <input type="number" id="gen-count" value="20" placeholder="Сколько штук">
+                <select id="gen-type" onchange="togglePromoSec('gen')">
+                  <option value="sub">Все закрытые разделы (дни)</option>
+                  <option value="sec">Только 1 раздел (дни)</option>
+                  <option value="discount">Скидка на книги (%)</option>
+                </select>
+                <select id="gen-sec" style="display:none;"></select>
+                <input type="number" id="gen-val" value="30" placeholder="Сколько дней или %">
+              </div>
               <button class="btn btn-pink" onclick="generateBatch()">🎲 Сгенерировать пачку</button>
+              <textarea id="gen-output" rows="3" readonly placeholder="Список кодов для копирования..." style="font-size:.82rem;margin-top:8px;"></textarea>
             </div>
-            <textarea id="gen-output" rows="3" readonly placeholder="Список кодов для копирования..." style="font-size:.82rem;background:#faf6ef;"></textarea>
-          </div>
-          <div class="admin-grid">
-            <input type="text" id="promo-code" placeholder="Свой код">
-            <select id="promo-type">
-              <option value="discount">Скидка на книги (%)</option>
-              <option value="sub">Подписка на 30 дней</option>
-            </select>
-            <input type="number" id="promo-val" placeholder="Скидка % или дни">
-            <input type="text" id="promo-note" placeholder="Заметка">
-          </div>
-          <button class="btn" onclick="addPromo()">+ Добавить одиночный код</button>
-          <div id="admin-promos-list" style="margin-top:12px;font-size:.85rem;"></div>
+            <div class="admin-grid">
+              <input type="text" id="promo-code" placeholder="Свой код (например: PRAZDNIK)">
+              <select id="promo-type" onchange="togglePromoSec('promo')">
+                <option value="discount">Скидка на книги (%)</option>
+                <option value="sub">Все закрытые разделы (дни)</option>
+                <option value="sec">Только 1 раздел (дни)</option>
+              </select>
+              <select id="promo-sec" style="display:none;"></select>
+              <input type="number" id="promo-val" placeholder="Сколько дней или %">
+              <input type="text" id="promo-note" placeholder="Заметка для себя">
+            </div>
+            <button class="btn" onclick="addPromo()">+ Добавить одиночный код</button>
+            <div id="admin-promos-list" style="margin-top:12px;font-size:.85rem;"></div>
+
         </div>
         <div id="admin-tab-magic" style="display:none;">
           <p style="font-size:.88rem;color:var(--muted);margin-bottom:6px;"><b>Подпись под именем в шапке</b> (для выбранного языка — оставь пустым, чтобы убрать):</p>
@@ -232,20 +238,32 @@
         });
         if(!res.ok) alert('Ошибка сохранения в облако: ' + res.status);
       } catch(e) { alert('Нет связи с облаком: ' + e.message); }
-    }
+      }
     async function loadCloud(){
       render();
       try {
         const res = await fetch(SB_URL + '/rest/v1/site_store?id=eq.main&select=data', { headers: SB_HEADERS });
         if(res.ok){
           const rows = await res.json();
-          if(rows && rows[0] && rows[0].data){ siteData = { ...siteData, ...rows[0].data }; render(); }
-          else { await saveCloud(); }
+          if(rows && rows[0] && rows[0].data){
+            siteData = { ...siteData, ...rows[0].data };
+
+            if(local.activePromo && !local.activePromo.oneTime && !siteData.promos.some(p=>p.code===local.activePromo.code)){
+              local.discount=0; local.subUntil=0; local.secAccess={}; local.activePromo=null; saveLocal();
+            }
+            render();
+          } else { await saveCloud(); }
         }
       } catch(e) {}
     }
 
-    function hasSub(){ return local.isAdmin || Date.now() < local.subUntil; }
+    function hasSub(secId){
+      if(local.isAdmin || Date.now() < local.subUntil) return true;
+      return !!(secId && local.secAccess && Date.now() < (local.secAccess[secId]||0));
+    }
+    function togglePromoSec(prefix){
+      document.getElementById(prefix+'-sec').style.display = document.getElementById(prefix+'-type').value==='sec' ? '' : 'none';
+    }
     function setLang(l){ local.lang=l; document.querySelectorAll('.lang-tab').forEach(b=>b.classList.toggle('active',b.dataset.lang===l)); saveLocal(); }
     function openModal(id){ document.getElementById(id).classList.add('open'); }
     function closeModal(id){ document.getElementById(id).classList.remove('open'); }
@@ -253,12 +271,14 @@
     async function activateCode(){
       const val = document.getElementById('code-input').value.trim().toUpperCase();
       if(!val) return;
-      if(val === (siteData.masterCode || 'ADMIN777').toUpperCase()){ local.isAdmin = true; alert('Панель автора включена!'); saveLocal(); }
+      if(val === (siteData.masterCode || 'ADMIN777').toUpperCase()){ local.isAdmin = true; alert('Панель автора включена!'); }
       else {
         const idx = siteData.promos.findIndex(p => p.code.toUpperCase() === val);
         if(idx === -1) return alert('Код не найден или уже использован.');
         const f = siteData.promos[idx];
-        if(f.type==='sub'){ local.subUntil = Date.now() + f.val*86400000; alert(`Подписка активирована на ${f.val} дн.!`); }
+        local.activePromo = { code: f.code, oneTime: !!f.oneTime };
+        if(f.type==='sub'){ local.subUntil = Date.now() + f.val*86400000; alert(`Подписка на всё активирована на ${f.val} дн.!`); }
+        else if(f.type==='sec'){ local.secAccess = local.secAccess||{}; local.secAccess[f.secId] = Date.now() + f.val*86400000; alert(`Доступ к разделу открыт на ${f.val} дн.!`); }
         else { local.discount = f.val; alert(`Скидка ${f.val}% активирована!`); }
         saveLocal();
         if(f.oneTime){ siteData.promos.splice(idx, 1); await saveCloud(); }
@@ -268,18 +288,17 @@
 
     function generateBatch(){
       const count = Math.min(Math.max(Number(document.getElementById('gen-count').value)||10, 1), 200);
-      const type = document.getElementById('gen-type').value;
-      const val = type === 'sub' ? 30 : 50;
-      const note = type === 'sub' ? 'Авто-подписка 30 дн.' : 'Авто-скидка 50%';
+      const type = document.getElementById('gen-type').value, val = Number(document.getElementById('gen-val').value)||1;
+      const secId = document.getElementById('gen-sec').value;
+      const note = type==='sub' ? `Все разделы (${val} дн.)` : (type==='sec' ? `1 раздел (${val} дн.)` : `Скидка ${val}%`);
       const created = [];
       for(let i=0; i<count; i++){
         const code = 'INVU-' + Math.random().toString(36).substring(2, 7).toUpperCase();
-        siteData.promos.push({code, type, val, oneTime:true, note});
-        created.push(code);
+        siteData.promos.push({code, type, val, secId, oneTime:true, note}); created.push(code);
       }
-      document.getElementById('gen-output').value = created.join('\n');
-      saveCloud();
+      document.getElementById('gen-output').value = created.join('\n'); saveCloud();
     }
+
     function saveMasterCode(){
       const nc = document.getElementById('master-code-input').value.trim().toUpperCase();
       if(nc.length < 4) return alert('Придумай код минимум из 4 символов.');
@@ -290,7 +309,8 @@
       siteData.subtitles[local.lang] = document.getElementById('sub-text-input').value.trim();
       alert('Подпись в шапке обновлена!'); saveCloud();
     }
-    function saveMagic(){ siteData.magicImg = document.getElementById('magic-img-url').value.trim(); alert('Эффект сохранён! Нажми на «Автор» или «Гость».'); saveCloud(); }
+      function saveMagic(){ siteData.magicImg = document.getElementById('magic-img-url').value.trim(); alert('Эффект сохранён!'); saveCloud(); }
+
     function spawnMagic(e){
       for(let i=0; i<16; i++){
         const el = document.createElement('div');
@@ -308,7 +328,8 @@
     function switchAdminTab(tab){ ['content','sections','promos','magic'].forEach(t=>document.getElementById('admin-tab-'+t).style.display=t===tab?'block':'none'); }
     function selectSection(id){
       const sec = siteData.sections.find(s=>s.id===id);
-      if(sec && sec.locked && !hasSub()){ openModal('code-modal'); return; }
+           if(sec && sec.locked && !hasSub(id)){ openModal('code-modal'); return; }
+
       local.activeSection=id; saveLocal();
     }
     function addSection(){
@@ -351,13 +372,15 @@
       switchAdminTab('content'); window.scrollTo({top:0,behavior:'smooth'});
     }
     function deleteItem(id){ siteData.items=siteData.items.filter(i=>i.id!==id); saveCloud(); }
-    function addPromo(){
+       function addPromo(){
       const code=document.getElementById('promo-code').value.trim().toUpperCase(), type=document.getElementById('promo-type').value;
-      const val=Number(document.getElementById('promo-val').value), note=document.getElementById('promo-note').value.trim();
+      const val=Number(document.getElementById('promo-val').value), secId=document.getElementById('promo-sec').value;
+      const note=document.getElementById('promo-note').value.trim();
       if(!code||!val) return;
-      siteData.promos.push({code,type,val,oneTime:false,note});
+      siteData.promos.push({code,type,val,secId,oneTime:false,note});
       ['promo-code','promo-val','promo-note'].forEach(i=>document.getElementById(i).value=''); saveCloud();
     }
+
     function deletePromo(code){ siteData.promos=siteData.promos.filter(p=>p.code!==code); saveCloud(); }
 
     function render(){
@@ -377,12 +400,18 @@
       document.getElementById('status-badge').textContent=local.isAdmin?'👑 Автор':(hasSub()?'🔓 Подписка':(local.discount?`🏷️ -${local.discount}%`:'Гость'));
       const nav=document.getElementById('nav-list'), secSel=document.getElementById('item-section'), admSec=document.getElementById('admin-sections-list');
       nav.innerHTML=''; secSel.innerHTML=''; admSec.innerHTML='';
+            const genSec=document.getElementById('gen-sec'), promoSec=document.getElementById('promo-sec');
+      genSec.innerHTML=''; promoSec.innerHTML='';
+
 
       siteData.sections.forEach(s=>{
         const sName=s.name[l]||s.name.ru;
         const li=document.createElement('li');
         li.className='nav-item'+(local.activeSection===s.id?' active':'');
         li.innerHTML=`<span>${s.icon} ${sName}</span><span>${s.locked?'🔒':''}</span>`;
+                genSec.innerHTML+=`<option value="${s.id}">${s.icon} ${sName}</option>`;
+        promoSec.innerHTML+=`<option value="${s.id}">${s.icon} ${sName}</option>`;
+
         li.onclick=()=>selectSection(s.id); nav.appendChild(li);
         secSel.innerHTML+=`<option value="${s.id}">${s.icon} ${sName}</option>`;
         admSec.innerHTML+=`<div style="display:flex;justify-content:space-between;align-items:center;background:#fff;padding:6px 10px;border-radius:8px;border:1px solid #ddd;"><span>${s.icon} <b>${sName}</b> (${s.locked?'🔒':'🔓'})</span><div style="display:flex;gap:4px;"><button class="btn btn-sm" onclick="renameSection('${s.id}')">✏️</button><button class="btn btn-sm" onclick="toggleLockSection('${s.id}')">${s.locked?'🔓':'🔒'}</button><button class="btn btn-sm btn-danger" onclick="deleteSection('${s.id}')">×</button></div></div>`;
