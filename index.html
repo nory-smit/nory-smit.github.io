@@ -149,7 +149,7 @@
               <button class="btn btn-pink" onclick="generateBatch()">🎲 Сгенерировать пачку</button>
               <textarea id="gen-output" rows="3" readonly placeholder="Список кодов для копирования..." style="font-size:.82rem;margin-top:8px;"></textarea>
             </div>
-                       <div class="admin-grid">
+                           <div class="admin-grid">
               <input type="text" id="promo-code" placeholder="Свой код (например: PRAZDNIK)">
               <div style="display:flex;gap:10px;align-items:center;background:#fff;padding:6px 10px;border-radius:8px;border:1px solid #ccc;font-size:.85rem;">
                 <b>Языки:</b>
@@ -163,6 +163,12 @@
                 <option value="sub">Открыть разделы (дни)</option>
               </select>
               <select id="promo-sec"></select>
+              <input type="number" id="promo-val" placeholder="Сколько дней или %">
+              <input type="text" id="promo-note" placeholder="Заметка для себя">
+              <label style="font-size:.8rem;color:var(--muted);">Старт (местное время): <input type="datetime-local" id="promo-start"></label>
+              <label style="font-size:.8rem;color:var(--muted);">Конец (местное время): <input type="datetime-local" id="promo-end"></label>
+            </div>
+
               <input type="number" id="promo-val" placeholder="Сколько дней или %">
               <input type="text" id="promo-note" placeholder="Заметка для себя">
               <label style="font-size:.8rem;color:var(--muted);">Старт (местное время): <input type="datetime-local" id="promo-start"></label>
