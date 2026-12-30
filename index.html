@@ -453,7 +453,7 @@
       const grid=document.getElementById('cards-grid'), filtered=siteData.items.filter(i=>i.section===curSec.id&&(i.lang===l||!i.lang));
       grid.innerHTML=filtered.length?'':'<p style="color:var(--muted)">В этом разделе пока пусто.</p>';
       filtered.forEach(item=>{
-        let priceHtml='';
+       
                 const ap = local.activePromo, okLang = !ap || !Array.isArray(ap.langs) || ap.langs.includes(l), okSec = !ap || !ap.secId || ap.secId==='all' || ap.secId===item.section;
         const disc = (local.discount && okLang && okSec) ? local.discount : 0, fp = disc ? Math.round(item.price*(1-disc/100)) : item.price, priceHtml = (item.type==='book' && item.price>0) ? (disc ? `<div class="price"><s>${item.price} ₽</s> <b>${fp} ₽</b></div>` : `<div class="price"><b>${item.price} ₽</b></div>`) : '';
 
