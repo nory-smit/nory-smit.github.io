@@ -84,11 +84,12 @@
   <div class="container">
     <aside class="sidebar">
       <ul class="nav-list" id="nav-list"></ul>
-      <div class="socials">
-        <a href="https://youtube.com" target="_blank">YouTube</a>
-        <a href="https://vk.com" target="_blank">ВК</a>
-        <a href="https://dzen.ru" target="_blank">Дзен</a>
-      </div>
+          <div class="socials">
+      <a id="social-yt" href="https://youtube.com/@vkus_invu?si=YxvTnzUXHIjDOzAm" target="_blank">YouTube</a>
+      <a id="social-vk" href="https://vk.ru/club244609111" target="_blank">ВК</a>
+      <a id="social-dzen" href="https://dzen.ru/id/6b316a5f3d6df00f13f19268" target="_blank">Дзен</a>
+    </div>
+
     </aside>
 
     <main class="main-area">
@@ -397,6 +398,19 @@
         const btnText=item.type==='book'?'Купить / Скачать':(item.type==='audio'?'🎧 Слушать':'Читать'), tagText=item.type==='book'?'📚 Книга':(item.type==='audio'?'🎧 Аудио':'📖 История');
         grid.innerHTML+=`<div class="card"><div><div class="card-tag">${tagText}</div><h3>${item.title}</h3><p>${item.desc}</p></div><div>${priceHtml}<div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;">${item.link?`<a href="${item.link}" target="_blank" class="btn btn-pink">${btnText}</a>`:''}${local.isAdmin?`<button class="btn btn-sm" onclick="editItem(${item.id})">✏️</button><button class="btn btn-sm btn-danger" onclick="deleteItem(${item.id})">🗑️</button>`:''}</div></div></div>`;
       });
+     const ytLinks = {
+    ru: 'https://youtube.com/@vkus_invu?si=YxvTnzUXHIjDOzAm',
+    en: 'https://youtube.com/@taste_of_invu?si=6J0RHt-MPOJMM4Lm',
+    ko: 'https://youtube.com/@inu_mat?si=zNj7r46k898Vm0Yk',
+    tr: 'https://youtube.com/@invu_tadi?si=86FvA5lHq1uN06y7'
+  };
+  const ytEl = document.getElementById('social-yt');
+  const vkEl = document.getElementById('social-vk');
+  const dzenEl = document.getElementById('social-dzen');
+  if (ytEl) ytEl.href = ytLinks[l] || ytLinks.ru;
+  if (vkEl) vkEl.style.display = (l === 'ru') ? '' : 'none';
+  if (dzenEl) dzenEl.style.display = (l === 'ru') ? '' : 'none';
+
     }
     loadCloud();
   </script>
