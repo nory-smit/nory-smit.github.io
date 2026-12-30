@@ -271,7 +271,8 @@
     async function activateCode(){
       const val = document.getElementById('code-input').value.trim().toUpperCase();
       if(!val) return;
-      if(val === (siteData.masterCode || 'ADMIN777').toUpperCase()){ local.isAdmin = true; alert('Панель автора включена!'); }
+            if(val === (siteData.masterCode || 'ADMIN777').toUpperCase()){ local.isAdmin = true; saveLocal(); alert('Панель автора включена!'); }
+
       else {
         const idx = siteData.promos.findIndex(p => p.code.toUpperCase() === val);
         if(idx === -1) return alert('Код не найден или уже использован.');
