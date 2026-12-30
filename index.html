@@ -159,6 +159,11 @@
               <select id="promo-sec" style="display:none;"></select>
               <input type="number" id="promo-val" placeholder="Сколько дней или %">
               <input type="text" id="promo-note" placeholder="Заметка для себя">
+                            <input type="text" id="promo-note" placeholder="Заметка для себя">
+              <label style="font-size:.8rem;color:var(--muted);">Старт (местное время): <input type="datetime-local" id="promo-start"></label>
+              <label style="font-size:.8rem;color:var(--muted);">Конец (местное время): <input type="datetime-local" id="promo-end"></label>
+            </div>
+
             </div>
             <button class="btn" onclick="addPromo()">+ Добавить одиночный код</button>
             <div id="admin-promos-list" style="margin-top:12px;font-size:.85rem;"></div>
@@ -275,16 +280,22 @@
       if(!val) return;
             if(val === (siteData.masterCode || 'ADMIN777').toUpperCase()){ local.isAdmin = true; saveLocal(); alert('Панель автора включена!'); }
 
-      else {
+            else {
         const idx = siteData.promos.findIndex(p => p.code.toUpperCase() === val);
         if(idx === -1) return alert('Код не найден или уже использован.');
-        const f = siteData.promos[idx];
-        local.activePromo = { code: f.code, oneTime: !!f.oneTime };
-        if(f.type==='sub'){ local.subUntil = Date.now() + f.val*86400000; alert(`Подписка на всё активирована на ${f.val} дн.!`); }
-        else if(f.type==='sec'){ local.secAccess = local.secAccess||{}; local.secAccess[f.secId] = Date.now() + f.val*86400000; alert(`Доступ к разделу открыт на ${f.val} дн.!`); }
+        const f = siteData.promos[idx], now = Date.now();
+        const startMs = f.start ? new Date(f.start).getTime() : 0;
+        const endMs = f.end ? new Date(f.end).getTime() : 0;
+        if(startMs && now < startMs) return alert('Акция по этому коду ещё не началась!');
+        if(endMs && now > endMs) return alert('Срок действия этого промокода уже закончился.');
+        local.activePromo = { code: f.code, oneTime: !!f.oneTime, endMs };
+        const until = endMs ? Math.min(now + f.val*86400000, endMs) : (now + f.val*86400000);
+        if(f.type==='sub'){ local.subUntil = until; alert(`Подписка на всё активирована!`); }
+        else if(f.type==='sec'){ local.secAccess = local.secAccess||{}; local.secAccess[f.secId] = until; alert(`Доступ к разделу открыт!`); }
         else { local.discount = f.val; alert(`Скидка ${f.val}% активирована!`); }
         saveLocal();
-               if(f.oneTime){ local.activePromo = null; saveLocal(); siteData.promos.splice(idx, 1); await saveCloud(); }
+        if(f.oneTime){ local.activePromo = null; saveLocal(); siteData.promos.splice(idx, 1); await saveCloud(); }
+      }
 
       }
       document.getElementById('code-input').value=''; closeModal('code-modal');
