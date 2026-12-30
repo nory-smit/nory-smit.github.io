@@ -207,7 +207,8 @@
     const SB_HEADERS = { 'apikey': SB_KEY, 'Content-Type': 'application/json', 'Prefer': 'resolution=merge-duplicates' };
 
 
-    let local = JSON.parse(localStorage.getItem('nory_user_v1')) || { lang:'ru', activeSection:'news', isAdmin:false, subUntil:0, discount:0 };
+        let local = { lang:'ru', activeSection:'news', isAdmin:false, subUntil:0, secAccess:{}, discount:0, activePromo:null, ...(JSON.parse(localStorage.getItem('nory_user_v1'))||{}) };
+
     let siteData = {
       masterCode: 'ADMIN777', magicImg: '',
       subtitles: { ru:'Вкус инву', en:'Taste of Inwu', ko:'인우의 맛', tr:'İnwu Tadı' },
@@ -248,7 +249,8 @@
           if(rows && rows[0] && rows[0].data){
             siteData = { ...siteData, ...rows[0].data };
 
-            if(local.activePromo && !local.activePromo.oneTime && !siteData.promos.some(p=>p.code===local.activePromo.code)){
+                      if(local.activePromo && !siteData.promos.some(p=>p.code===local.activePromo.code)){
+
               local.discount=0; local.subUntil=0; local.secAccess={}; local.activePromo=null; saveLocal();
             }
             render();
@@ -282,7 +284,8 @@
         else if(f.type==='sec'){ local.secAccess = local.secAccess||{}; local.secAccess[f.secId] = Date.now() + f.val*86400000; alert(`Доступ к разделу открыт на ${f.val} дн.!`); }
         else { local.discount = f.val; alert(`Скидка ${f.val}% активирована!`); }
         saveLocal();
-        if(f.oneTime){ siteData.promos.splice(idx, 1); await saveCloud(); }
+               if(f.oneTime){ local.activePromo = null; saveLocal(); siteData.promos.splice(idx, 1); await saveCloud(); }
+
       }
       document.getElementById('code-input').value=''; closeModal('code-modal');
     }
